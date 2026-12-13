@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>Waterworks Counter</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;background:#0b1220;color:#fff}main{max-width:680px;margin:auto;padding:28px 18px}.card{background:#162033;border:1px solid #31415f;border-radius:18px;padding:20px;margin:16px 0}h1{font-size:28px;margin:8px 0}textarea{box-sizing:border-box;width:100%;min-height:120px;border-radius:14px;padding:14px;font-size:18px}button{width:100%;padding:16px;margin-top:12px;border:0;border-radius:14px;font-size:18px;font-weight:700}.primary{background:#fff;color:#0b1220}.secondary{background:#263653;color:#fff}.result{white-space:pre-wrap;font-size:18px;line-height:1.5}.part{font-size:26px;font-weight:800}.small{opacity:.75;font-size:14px} .parts-box{background:#f8fafc;color:#12213a;border:2px solid #9fb4d4;border-radius:16px;padding:16px;margin-top:16px}.parts-box h2{margin:0 0 10px;font-size:20px}.parts-box table{width:100%;border-collapse:collapse;font-size:15px}.parts-box th,.parts-box td{text-align:left;padding:9px 6px;border-bottom:1px solid #d5dfeb;overflow-wrap:normal;word-break:normal;vertical-align:top}.parts-box th:first-child,.parts-box td:first-child{width:30%;min-width:76px}.parts-box th:nth-child(2),.parts-box td:nth-child(2){width:15%;min-width:42px;white-space:nowrap}.parts-box th:last-child,.parts-box td:last-child{overflow-wrap:anywhere}.parts-box .note{font-size:13px;margin-top:12px;color:#43536a}.parts-box{overflow-x:auto}.result{overflow-wrap:anywhere}.parts-box td{overflow-wrap:anywhere}button{cursor:pointer}.pdf,summary{display:block;color:#92dafa;padding:12px 0;cursor:pointer}summary{display:list-item;font-weight:650}#brands{white-space:pre-line;line-height:1.8}details.card{padding:6px 16px}details p{line-height:1.5}</style></head><body><main><h1>Waterworks Counter</h1><div class="small">Ford brass and MJ fitting assistant</div><div class="card"><textarea aria-label="Part request" id="q" placeholder="Example: 1 inch corp stop, CC inlet, pack joint CTS outlet"></textarea><button class="primary" onclick="lookup()">Find Part</button><button class="secondary" onclick="voice()">🎙 Speak Request</button></div><div class="card"><strong>Result</strong><div id="out" aria-live="polite" class="result">Enter or speak a request.</div></div><section id="partsBox" class="parts-box" hidden><h2>Parts List</h2><div id="partsRows"></div><div class="note">Candidates only. Verify catalog availability, pressure rating and local specifications before ordering.</div></section><details class="card"><summary>Ford drawings &amp; catalogs</summary><p>Enter a complete number above, like B44-444M-NL. Quick index covers 17 selected entries.</p><div id="library"></div></details>
-<details class="card"><summary>Branch manufacturer preferences</summary><div id="brands"></div><p>USA and import options vary. Check stock, origin and project requirements separately.</p></details><div class="small">ASSEMBLY-53 · Review build. Confirm dimensions, catalog numbers and local specifications before ordering.</div><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>Waterworks Counter</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;background:#0b1220;color:#fff}main{max-width:680px;margin:auto;padding:28px 18px}.card{background:#162033;border:1px solid #31415f;border-radius:18px;padding:20px;margin:16px 0}h1{font-size:28px;margin:8px 0}textarea{box-sizing:border-box;width:100%;min-height:120px;border-radius:14px;padding:14px;font-size:18px}button{width:100%;padding:16px;margin-top:12px;border:0;border-radius:14px;font-size:18px;font-weight:700}.primary{background:#fff;color:#0b1220}.secondary{background:#263653;color:#fff}.result{white-space:pre-wrap;font-size:18px;line-height:1.5}.part{font-size:26px;font-weight:800}.small{opacity:.75;font-size:14px} .parts-box{background:#f8fafc;color:#12213a;border:2px solid #9fb4d4;border-radius:16px;padding:16px;margin-top:16px}.parts-box h2{margin:0 0 10px;font-size:20px}.parts-box table{width:100%;border-collapse:collapse;font-size:15px}.parts-box th,.parts-box td{text-align:left;padding:9px 6px;border-bottom:1px solid #d5dfeb;overflow-wrap:normal;word-break:normal;vertical-align:top}.parts-box th:first-child,.parts-box td:first-child{width:30%;min-width:76px}.parts-box th:nth-child(2),.parts-box td:nth-child(2){width:15%;min-width:42px;white-space:nowrap}.parts-box th:last-child,.parts-box td:last-child{overflow-wrap:anywhere}.parts-box .note{font-size:13px;margin-top:12px;color:#43536a}.parts-box{overflow-x:auto}.result{overflow-wrap:anywhere}.parts-box td{overflow-wrap:anywhere}button{cursor:pointer}.pdf,summary{display:block;color:#92dafa;padding:12px 0;cursor:pointer}summary{display:list-item;font-weight:650}#brands{white-space:pre-line;line-height:1.8}details.card{padding:6px 16px}details p{line-height:1.5}.hold{background:#ffdf97;color:#392908;padding:10px;border-radius:10px;margin-bottom:10px;font-size:14px}.boxOption{border-top:1px solid #49637b;margin-top:14px;padding-top:12px}select{display:block;width:100%;font-size:16px;padding:10px;margin:10px 0;border-radius:8px}#originToggle{width:20px;height:20px;vertical-align:middle;accent-color:#ffc451}#jobStatus{margin:8px 0 16px;font-size:14px;line-height:1.45;color:#c7d9ed}</style></head><body><main><h1>Waterworks Counter</h1><div class="small">Ford brass and MJ fitting assistant</div><div class="card"><label><input id="originToggle" type="checkbox"> <b>USA fittings only</b></label><div id="jobStatus" aria-live="polite"></div><textarea aria-label="Part request" id="q" placeholder="Try “5614 curb box 7 feet” or “all USA fittings”"></textarea><button class="primary" onclick="runJob()">Find Part</button><button class="secondary" onclick="voice()">🎙 Speak Request</button></div><div class="card"><strong>Result</strong><div id="out" aria-live="polite" class="result">Enter or speak a request.</div></div><section id="partsBox" class="parts-box" hidden><h2>Parts List</h2><div id="partsRows"></div><div class="note">Candidates only. Verify catalog availability, pressure rating and local specifications before ordering.</div></section><details class="card"><summary>Ford drawings &amp; catalogs</summary><p>Enter a complete number above, like B44-444M-NL. Quick index covers 17 selected entries.</p><div id="library"></div></details>
+<details class="card"><summary>Branch manufacturer preferences</summary><div id="brands"></div><p>USA and import options vary. Check stock, origin and project requirements separately.</p></details><div class="small">ASSEMBLY-54 · Review build. Confirm dimensions, catalog numbers and local specifications before ordering.</div><script>
 const out=document.getElementById("out");
 const sizes={"1/2":"1","5/8":"2","3/4":"3","1":"4","1-1/4":"5","1-1/2":"6","2":"7","2-1/2":"8"};
 const codeSize=Object.fromEntries(Object.entries(sizes).map(([k,v])=>[v,k]));
@@ -392,7 +392,7 @@ function ask(message,options=[]){
  for(const [label,value] of options){
   const btn=document.createElement("button");
   btn.className="secondary";btn.textContent=label;
-  btn.onclick=()=>{input.value=value;lookup()};
+  btn.onclick=()=>{input.value=value;runJob()};
   out.appendChild(btn);
  }
 }
@@ -446,7 +446,7 @@ function references(raw){
  return false
 }
 const sources=[
- [/curb[- ]*box/,'Curb boxes • AY McDonald. Confirm depth and stop connection.'],
+ [/curb[- ]*box/,'Curb boxes • AY McDonald 5614A / 5615A. Verify nominal length and base thread.'],
  [/curb stop/,'Curb stops • Ford'],
  [/tap(ping)? sleeve/,'Tapping sleeves • Ford'],
  [/copperhead|tracer wire|cathodic/,'Tracer wire and cathodic materials • Copperhead'],
@@ -487,10 +487,88 @@ function branch(raw,q){
  return false
 }
 
+const jobKey='waterworks.usaFittings',flag=document.getElementById('originToggle');
+let usa=false,persist=true;
+function updateMode(value,save=false){
+ usa=value;
+ try{if(save)localStorage.setItem(jobKey,usa?'yes':'no');else usa=localStorage.getItem(jobKey)==='yes';persist=true}catch{persist=false}
+ flag.checked=usa;
+ document.getElementById('jobStatus').textContent=(usa?'USA fittings required • Hold unverified items. Say “clear USA” to finish. ':'Say “all USA fittings” to enable. ')+(persist?' Saved in this browser.':' This tab only.');
+}
+updateMode(false);
+flag.onchange=()=>{updateMode(flag.checked,true);clearResult('Job setting changed. Run your request again.')};
+window.addEventListener('storage',e=>{if(e.key===jobKey||e.key===null){updateMode(false);clearResult('Job setting changed. Run your request again.')}});
+window.addEventListener('pageshow',e=>{if(e.persisted){const previous=usa;updateMode(false);if(previous!==usa)clearResult('Job setting changed. Run your request again.')}});
+function jobCommand(raw){
+ const clean=raw.replace(/\bu\.?\s*s\.?\s*a\b\.?/ig,'USA');
+ if(/^(?:clear usa(?: job| fittings)?|turn off usa(?: mode| fittings)?|usa mode off|allow imports|reset job)$/i.test(clean)){
+  updateMode(false,true);input.value='';ask('USA restriction cleared.');return ''
+ }
+ const trigger=/\b(?:all usa(?:[- ]made)? fittings?|usa job|usa fittings only|usa only|all domestic fittings?)\b/i;
+ if(!trigger.test(clean))return raw;
+ if(/\b(?:no|not|without|don.t|cancel|disable|off)\b.{0,18}\b(?:all|usa|domestic)\b|\b(?:except|imports?|imported)\b/i.test(clean)){
+  ask('Unclear origin request. Job setting unchanged. Say “all USA fittings” or “clear USA”.');return ''
+ }
+ updateMode(true,true);
+ const rest=clean.replace(trigger,' ').replace(/^[,.:;\s-]+|[,.:;\s-]+$/g,'').trim();
+ input.value=rest;
+ if(!rest)ask('USA fittings required for this job. Say “clear USA” when finished.');
+ return rest
+}
+function runJob(){
+ try{lookup()}finally{
+  if(usa){
+   const note=document.createElement('div');note.className='hold';
+   note.textContent='USA REQUIRED • Review only. Hold any item without verified origin. AIS / BABA compliance is not established.';
+   out.prepend(note);
+   for(const tr of document.querySelectorAll('#partsRows tr'))if(tr.querySelector('td'))tr.lastElementChild.append(' • HOLD — verify USA origin');
+  }
+ }
+}
+const boxes={
+ '5614A':['1½','1037/5614a.pdf'],
+ '5615A':['2','1105/5615a.pdf']
+};
+function ayBox(raw){
+ let text=raw.toLowerCase().replace(/\b(?:fifty[- ]six|five six)\s+(?:fourteen|one four)\b/g,'5614').replace(/\b(?:fifty[- ]six|five six)\s+(?:fifteen|one five)\b/g,'5615').replace(/\b56\s+1([45])\b/g,'561$1');
+ if(!/curb[- ]*box|\b561[45]/.test(text))return false;
+ if(/curb[- ]*stop|valve box|saddle|corp\b|\bmj\b|coupling|and (?:a |the )?box/.test(text)){
+  ask('Look up the Ford stop and AY McDonald curb box separately. Verify the box base thread.');return true
+ }
+ if(/\b561[45](?:[b-z]|a[a-z0-9]|\d)|\b(?:import|imported|foreign|non[- ]?usa|other|except|not)\b/.test(text)){
+  ask('Only the 5614A and 5615A drawings are indexed. Check the exact requested variant and origin.');return true
+ }
+ const models=[...text.matchAll(/\b(561[45])\s*a?\b/g)];
+ const model=models.length===1?models[0][1]+'A':'';
+ let s=spokenNumbers(text.replace(/\b561[45]\s*a?\b/g,' ').replace(/[- ]and (?:a |one )?half\b/g,'.5').replace(/½/g,'.5').replace(/[- ]1\/2/g,'.5').replace(/[- ](feet|foot|ft)\b/g,' $1')).replace(/(\d) (?:feet|foot|ft) (?:and )?(?:a |1 )?half\b/g,'$1.5 ft').replace(/(\d)\s*(?:feet|foot|ft|['′])\s*(0|6)\s*(?:inches|inch|in|″|")/g,(_,n,i)=>n+(i==='6'?'.5':'')+' ft');
+ const length=s.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*(?:feet\b|foot\b|ft\b|['′])/);
+ const n=length?Number(length[1]):0;
+ const ambiguous=/\b(?:half|quarter|inches|inch|in)\b|[″\x22]/.test(s)||/\d/.test(s.replace(length?.[0]||'',''))||/bury|depth|adjust|range|through|\bto\b|minus|quarter|negative/.test(s);
+ const valid=!ambiguous&&n>=2.5&&n<=10&&Number.isInteger(n*2);
+ ask('AY McDonald • Minneapolis pattern\n'+(model?'Confirm A-series and base thread.':'Choose the A-series model by base thread.')+'\n'+(valid?'Nominal '+n+' ft • adjusts '+(n-1)+'–'+n+' ft':'Select nominal length, not bury depth. Listed sizes are 2½–10 ft in 6″ steps.'));
+ for(const id of model?[model]:Object.keys(boxes)){
+  const [base,file]=boxes[id],row=document.createElement('div');row.className='boxOption';
+  row.textContent=id+' • '+base+'″ FNPT base';
+  const select=document.createElement('select');select.setAttribute('aria-label',id+' nominal length');
+  select.add(new Option('Choose length',''));
+  for(let k=2.5;k<=10;k+=.5)select.add(new Option(k+' ft • range '+(k-1)+'–'+k+' ft',String(k)));
+  if(valid)select.value=String(n);
+  const result=document.createElement('div');
+  select.onchange=()=>{result.textContent=select.value?id+' • '+select.value+' ft nominal • confirm exact order code':''};select.onchange();
+  const a=document.createElement('a');a.href='https://www.aymcdonald.com/Image/GetDocument/en/'+file;a.target='_blank';a.rel='noopener noreferrer';a.className='pdf';a.textContent=id+' submittal • Made in USA per sheet ↗';
+  row.append(select,result,a);out.append(row)
+ }
+ return true
+}
+
 function lookup(){
  clearResult();
  try{
- const raw=input.value.trim().replace(/[.,!?]+$/,"");
+ const typed=input.value.trim().replace(/[.,!?]+$/,"");
+ const raw=jobCommand(typed);
+ if(typed&&!raw)return;
+ if(usa&&/\b(?:imports?|imported|foreign|non[- ]?usa)\b/i.test(raw))return ask("Import conflicts with USA mode. Say “clear USA” to change jobs.");
+ if(ayBox(raw))return;
  if(!raw)return ask("Type a part request or tap Speak Request.");
  let q=spokenNumbers(norm(raw)).replace(/\bm\s+j\b/g,"mj");
  if(branch(raw,q))return;
@@ -585,6 +663,6 @@ function routeRequest(q){if(/\b(?:inserta\s*tees?|insert\s*a\s*tees?|insert\s*te
  let s=requestedSize(q);if(type!=="saddle"&&!s){out.textContent="I recognized the product, but I need the size.";return}
  if(type==="curb" && /\b(cc|awwa)\b/.test(q)){out.textContent="NO VERIFIED MATCH: CC/AWWA thread requested on a curb stop. CC/AWWA is not interchangeable with FIP/MIP. Confirm whether you need a corporation stop or a threaded curb-stop connection before selecting a Ford part number.";return}
  if(type==="saddle")saddleLookup(q);else if(type==="corp")corpLookup(q,s);else if(type==="curb")curbLookup(q,s);else couplingLookup(q,s)}
-function voice(){clearResult("Listening…");if(!("webkitSpeechRecognition" in window)){ask("Use your iPhone Shortcut dictation, or type the request here.");return}let r=new webkitSpeechRecognition();r.lang="en-US";r.onerror=()=>ask("No speech captured. Check microphone access or type your request.");r.onresult=e=>{input.value=e.results[0][0].transcript;lookup()};try{r.start()}catch{ask("Microphone unavailable. Type your request.")}}
-const u=new URLSearchParams(location.search);const spoken=u.get("q");if(spoken&&spoken.trim()){document.getElementById("q").value=spoken;try{lookup()}catch(e){out.textContent="Request received: "+spoken+"\nUnable to process automatically. Tap Find Part.";console.error(e)}}else if(u.has("q")){out.textContent="The Shortcut opened the website but sent an empty request. Dictate your part request and finish dictation before the website opens."}
+function voice(){clearResult("Listening…");if(!("webkitSpeechRecognition" in window)){ask("Use your iPhone Shortcut dictation, or type the request here.");return}let r=new webkitSpeechRecognition();r.lang="en-US";r.onerror=()=>ask("No speech captured. Check microphone access or type your request.");r.onresult=e=>{input.value=e.results[0][0].transcript;runJob()};try{r.start()}catch{ask("Microphone unavailable. Type your request.")}}
+const u=new URLSearchParams(location.search);const spoken=u.get("q");if(spoken&&spoken.trim()){document.getElementById("q").value=spoken;try{runJob()}catch(e){out.textContent="Request received: "+spoken+"\nUnable to process automatically. Tap Find Part.";console.error(e)}}else if(u.has("q")){out.textContent="The Shortcut opened the website but sent an empty request. Dictate your part request and finish dictation before the website opens."}
 </script></main></body></html>
