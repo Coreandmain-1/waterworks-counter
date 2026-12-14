@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>Waterworks Counter</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;background:#0b1220;color:#fff}main{max-width:680px;margin:auto;padding:28px 18px}.card{background:#162033;border:1px solid #31415f;border-radius:18px;padding:20px;margin:16px 0}h1{font-size:28px;margin:8px 0}textarea{box-sizing:border-box;width:100%;min-height:120px;border-radius:14px;padding:14px;font-size:18px}button{width:100%;padding:16px;margin-top:12px;border:0;border-radius:14px;font-size:18px;font-weight:700}.primary{background:#fff;color:#0b1220}.secondary{background:#263653;color:#fff}.result{white-space:pre-wrap;font-size:18px;line-height:1.5}.part{font-size:26px;font-weight:800}.small{opacity:.75;font-size:14px} .parts-box{background:#f8fafc;color:#12213a;border:2px solid #9fb4d4;border-radius:16px;padding:16px;margin-top:16px}.parts-box h2{margin:0 0 10px;font-size:20px}.parts-box table{width:100%;border-collapse:collapse;font-size:15px}.parts-box th,.parts-box td{text-align:left;padding:9px 6px;border-bottom:1px solid #d5dfeb;overflow-wrap:normal;word-break:normal;vertical-align:top}.parts-box th:first-child,.parts-box td:first-child{width:30%;min-width:76px}.parts-box th:nth-child(2),.parts-box td:nth-child(2){width:15%;min-width:42px;white-space:nowrap}.parts-box th:last-child,.parts-box td:last-child{overflow-wrap:anywhere}.parts-box .note{font-size:13px;margin-top:12px;color:#43536a}.parts-box{overflow-x:auto}.result{overflow-wrap:anywhere}.parts-box td{overflow-wrap:anywhere}button{cursor:pointer}.pdf,summary{display:block;color:#92dafa;padding:12px 0;cursor:pointer}summary{display:list-item;font-weight:650}#brands{white-space:pre-line;line-height:1.8}details.card{padding:6px 16px}details p{line-height:1.5}.hold{background:#ffdf97;color:#392908;padding:10px;border-radius:10px;margin-bottom:10px;font-size:14px}.boxOption{border-top:1px solid #49637b;margin-top:14px;padding-top:12px}select{display:block;width:100%;font-size:16px;padding:10px;margin:10px 0;border-radius:8px}#originToggle{width:20px;height:20px;vertical-align:middle;accent-color:#ffc451}#jobStatus{margin:8px 0 16px;font-size:14px;line-height:1.45;color:#c7d9ed}.serviceForm{margin:16px 0;font-size:15px}.serviceForm label{display:block;margin-bottom:14px}.serviceForm input[type=number]{box-sizing:border-box;width:100%;padding:10px;border-radius:8px;font-size:16px;margin-bottom:16px}.serviceResult{border-top:2px solid #92dafa;padding-top:14px;line-height:1.5}.serviceResult strong{color:#92dafa}.fordConfig{white-space:normal;line-height:1.4}.fordConfig label{display:block;font-size:14px;color:#bdd1e5;min-width:0}.fordPort:not([hidden]){display:grid;grid-template-columns:2fr 3fr;gap:9px}.fordConfig input{padding:12px;box-sizing:border-box;width:100%;border-radius:9px;font-size:16px}.fordConfig select{min-width:0;color:#162033;background:white}.fordConfig p{font-size:15px}.fordLine{padding:10px;border-radius:8px;background:#213953;color:#a5e4ff;font-weight:bold;margin:6px 0;overflow-wrap:anywhere}</style></head><body><main><h1>Waterworks Counter</h1><div class="small">Ford brass and MJ fitting assistant</div><div class="card"><label><input id="originToggle" type="checkbox"> <b>USA fittings only</b></label><div id="jobStatus" aria-live="polite"></div><textarea aria-label="Part request" id="q" placeholder="Try “5614 curb box 7 feet” or “all USA fittings”"></textarea><button class="primary" onclick="runJob()">Find Part</button><button class="secondary" onclick="voice()">🎙 Speak Request</button><button class="secondary" onclick="clearResult();if(/\b(saddle|corp|corporation|ballcorp)\b/i.test(input.value)){openFord65(input.value)}else fordBuilder(input.value,true);out.scrollIntoView({block:'start'})">Ford connection builder</button><button class="secondary" onclick="clearResult();openFord65(input.value);out.scrollIntoView({block:'start'})">Ford saddle &amp; corp builder</button></div><div class="card"><strong>Result</strong><div id="out" aria-live="polite" class="result">Enter or speak a request.</div></div><section id="partsBox" class="parts-box" hidden><h2>Parts List</h2><div id="partsRows"></div><div class="note">Candidates only. Verify catalog availability, pressure rating and local specifications before ordering.</div></section><details class="card"><summary>Ford drawings &amp; catalogs</summary><p>Enter a complete number above, like B44-444M-NL. Quick index covers selected Ford stops, C900 saddles and inlet bushings.</p><div id="library"></div></details>
-<details class="card"><summary>Branch manufacturer preferences</summary><div id="brands"></div><p>USA and import options vary. Check stock, origin and project requirements separately.</p></details><div class="small">ASSEMBLY-65 · Review build. Confirm dimensions, catalog numbers and local specifications before ordering.</div><script>
+<details class="card"><summary>Branch manufacturer preferences</summary><div id="brands"></div><p>USA and import options vary. Check stock, origin and project requirements separately.</p></details><div class="small">ASSEMBLY-66 · Review build. Confirm dimensions, catalog numbers and local specifications before ordering.</div><script>
 const out=document.getElementById("out");
 const sizes={"1/2":"1","5/8":"2","3/4":"3","1":"4","1-1/4":"5","1-1/2":"6","2":"7","2-1/2":"8"};
 const codeSize=Object.fromEntries(Object.entries(sizes).map(([k,v])=>[v,k]));
@@ -417,7 +417,7 @@ function references(raw){
  const code=raw.toUpperCase().replace(/^(?:(?:DECODE|LOOK UP|LOOKUP|FIND|FORD|PART NUMBER|SUBMITTAL FOR)\s+)+/,'').replace(/[\s‐‑–-]/g,'');
  const found=listed.get(code);
  if(found){
-  out.textContent=found.id+'\n'+found.label+'\nListed in Ford documentation. Verify the application and availability.';
+  out.textContent=found.id+'\n'+found.label+(found.key==='saddle'?'\nDerived from OD and tap tables. Verify exact variant and availability.':'\nListed in Ford documentation. Verify the application and availability.');
   pdf(found.key);return true
  }
  if(/^(FB1000|B44|C44|C46|INSERT53|FC202)\d/.test(code)){
@@ -907,17 +907,48 @@ function saddleReview(raw,manual=false){
 }
 
 
+// Separate the quantity from nominal diameters before parsing the connections.
 function fordCount65(q){
- let count=1,seen=0;
- q=q.replace(/\b(?:qty|quantity|count)\s*(?:of|:|=)?\s*(\d+)\b(?![.\/]\d)|\b(\d+)\s+(?:services|assemblies|sets)\b|\b(\d+)\s+(?=\d+\s*inch\s+(?:c900|cc|ip|mip|awwa)\b)/g,(_,a,b,c)=>{seen++;count=Number(a||b||c);return ' '});
- if(seen>1||!Number.isSafeInteger(count)||count<1||/\b(qty|quantity|count)\b/.test(q))count=0;
+ let seen=0,count=1;
+ const bad=/\b(?:several|some|each|lots|pairs|twice|double the|per service|more than|about|or|extra)\b|\b\d+\s*(?:to|through|[-–])\s*\d+\s+(?:services|sets|assemblies)\b|\b(?:half|quarter|[2-9]\d*)\s+(?:a\s+)?dozen\b|\b(?:couple|few|several|multiple|pair|hundred|thousand|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b|(?:^|\s)-\d|\d\.\d|\d\/\d+\s+(?:services|sets|assemblies|of these)\b/.test(q);
+ q=q.replace(/\b(?:a |1 )?dozen\b/g,'12 services')
+ .replace(/\b(?:qty|quantity|count|times)\s*(?:of|:|=)?\s*(\d+)\b(?![.\/]\d)|\b(\d+)\s+(?:of (?:these|those|them)|services|assemblies|sets|times)\b|\b(\d+)\s+(?=\d+\s*inch\s+(?:c900|cc|ip|mip|awwa)\b)/g,(_,a,b,c)=>{seen++;count=Number(a||b||c);return ' '});
+ if(bad||seen>1||!Number.isSafeInteger(count)||count<1||/\b(qty|quantity|count|times|dozen|of these|of those|of them)\b/.test(q))count=0;
  return {count,q:q.trim()}
+}
+// Only bind a thread to a named port. Unassigned dimensions stay open for review.
+function fordPorts66(q){
+ const ports={tap:{},inlet:{},outlet:{}};
+ let issue='';
+ function put(role,size,thread){
+  const p=ports[role];
+  const code=thread?(/^(cc|awwa)$/.test(thread)?'A':'I'):'';
+  if((role==='tap'&&/^mip/.test(thread))||(role==='inlet'&&/^fip/.test(thread)))issue='Check male and female thread direction.';
+  if((size&&p.size&&size!==p.size)||(code&&p.thread&&code!==p.thread))issue='Conflicting sizes or threads for the same connection.';
+  if(size)p.size=size;
+  if(code)p.thread=code
+ }
+ const dim='(1-1/[24]|3/4|1/2|5/8|[12])\\s*(?:inch(?:es)?\\s*)?',th='(cc|awwa|ip|npt|mipt?|fipt?|ipt)';
+ const re=new RegExp('(?<![\\d./-])'+dim+'(?:'+th+'\\s*)?(tap|saddle|ballcorp|corp|inlet|cts|copper|service|outlet|pep|poly|ips)\\b','g');
+ for(const m of q.matchAll(re)){
+  const role=/^(tap|saddle)$/.test(m[3])?'tap':/^(corp|ballcorp|inlet)$/.test(m[3])?'inlet':'outlet';
+  if(role==='outlet'&&m[2])issue='Verify the service outlet separately from the threaded inlet.';
+  put(role,m[1],m[2])
+ }
+ for(const m of q.matchAll(new RegExp('\\b(tap|inlet)\\s*(?:is|of|:)\\s*'+dim+th+'\\b','g')))put(m[1],m[2],m[3]);
+ for(const m of q.matchAll(new RegExp('\\b'+th+'\\s+(tap|inlet)\\b','g')))put(m[2],null,m[1]);
+ if(/\b(cc|awwa)\b/.test(q)&&/\b(ip|mip|fip|mipt|fipt|npt|ipt)\b/.test(q))issue='CC and IP threads differ. Confirm the saddle and inlet separately.';
+ const {tap,inlet,outlet}=ports;
+ if(tap.size&&inlet.size&&tap.size!==inlet.size)issue='Saddle tap '+tap.size+'″ and stop inlet '+inlet.size+'″ differ. Review a bushing or change the requested connection.';
+ if(/\b(?:tap|inlet)\b/.test(q)&&/\b(?:ballcorp|corp)\b/.test(q)&&/\b(?:saddle|fc101|fc202)\b/.test(q)&&(!tap.thread||!inlet.thread||!tap.size||!inlet.size)&&!issue)issue='Confirm each tap and inlet size and thread in the builder.';
+ return {tap,inlet,outlet,issue}
 }
 function fordSpeech65(q){
  return q.replace(/¾/g,' 3/4 ').replace(/1½/g,'1-1/2').replace(/1¼/g,'1-1/4').replace(/[½¼⅝⅜⅞]/g,' unsupportedfraction ').replace(/\b(sadle|satel)\b/g,'saddle').replace(/\bcorp stock\b/g,'corp stop').replace(/\bpolly\b/g,'poly').replace(/\bball corp\b/g,'ballcorp').replace(/\b(1) (1\/[24])\b/g,'$1-$2').replace(/\bc\s+c\b/g,'cc').replace(/\bc\s+t\s+s\b/g,'cts').replace(/\b3\/4s\b/g,'3/4').replace(/(\d)″/g,'$1 inch ')
 }
 function openFord65(raw){
  const q=fordSpeech65(spokenNumbers(norm(raw)));
+ if(/\b(saddle|bushing)\b/.test(q)&&(/\b(curb|existing|installed|already|bushing|reduce|reducing)\b/.test(q)||(!/\bc900\b/.test(q)&&/\b(have|got|to|into|for)\b/.test(q)))&&fordCount65(q).count!==1)return ask('Manual review • Check one existing connection or curb assembly at a time.');
  if((!/\bc900\b/.test(q)||/\b(existing|installed|bushing|reduce|reducing)\b/.test(q))&&saddleReview(raw))return;
  fordService65(raw)
 }
@@ -925,9 +956,9 @@ function fordService65(raw){
  const parsed=fordCount65(fordSpeech65(spokenNumbers(norm(raw))));
  const q=parsed.q;
  const mainMatch=q.match(/\b(4|6|8|10|12|14|16|18|20|24)\s*(?:inch(?:es)?\s*)?c900\b/);
- const serviceMatch=q.match(/(?:^|\s)(3\/4|1-1\/4|1-1\/2|1|2)\s*(?:inch(?:es)?\s*)?(?:cc|awwa|npt|ip|mip|fip)\s*(?:corp|ballcorp|tap|saddle|inlet|$)\b/);
- const inlet=serviceMatch?sizes[serviceMatch[1]]:'';
- const explicitOutlet=q.match(/(?:^|\s)(3\/4|1-1\/4|1-1\/2|1|2)\s*(?:inch(?:es)?\s*)?(?:cts|copper|pep|ips|poly|service|outlet)\b/);
+ const ports=fordPorts66(q);
+ const unbound=q.replace(/\b(?:4|6|8|10|12|14|16|18|20|24)\s*(?:inch\s*)?c900\b/g,'').replace(/\b(?:fc\s*(?:101|202)|idr[ -]?7)\b/g,'').replace(/\b(?:1-1\/[24]|3\/4|1|2)\s*inch\b/g,'');
+ const uncertain=!parsed.count||/\b\d+\b/.test(unbound);
  const nominalOD={4:4.8,6:6.9,8:9.05,10:11.1,12:13.2,14:15.3,16:17.4,18:19.5,20:21.6,24:25.8};
  const el=(p,t,v='')=>{const e=document.createElement(t);e.textContent=v;p.append(e);return e};
  const p=el(out,'div');p.className='fordConfig';
@@ -937,13 +968,17 @@ function fordService65(raw){
  const main=field('Main material',{c900:'C900 PVC',iron:'Ductile / cast iron',ips:'Steel-size PVC',hdpe:'HDPE',existing:'Existing saddle / corp only'},/c900/.test(q)?'c900':/ductile|cast iron/.test(q)?'iron':/hdpe/.test(q)?'hdpe':'');
  const series=field('Saddle series • C900 only',{FC101:'FC101 • single band',FC202:'FC202 • double-wide band'},/\bfc\s*202\b/.test(q)?'FC202':/\bfc\s*101\b/.test(q)?'FC101':'');
  const od=el(p,'input');od.type='number';od.step='.001';od.min='0';od.placeholder='Main OD in inches • confirm';const odNote=el(p,'p');if(mainMatch&&nominalOD[mainMatch[1]]){od.value=nominalOD[mainMatch[1]];odNote.textContent=mainMatch[1]+'″ C900 nominal OD prefilled • confirm actual pipe.';}
- const tap=field('Saddle tap / corp inlet thread',{A:'CC / AWWA taper',I:'NPT / IP'},/\b(cc|awwa)\b/.test(q)&&!/\b(npt|ip|mip|fip)\b/.test(q)?'A':/\b(npt|ip|mip|fip)\b/.test(q)&&!/\b(cc|awwa)\b/.test(q)?'I':'');
- const size=field('Corp inlet size',dims,inlet);
- const outlet=field('Service outlet size • confirm',dims,explicitOutlet?sizes[explicitOutlet[1]]:'');
+ const tap=field('Saddle tap thread',{A:'CC / AWWA taper',I:'Female IP'},ports.tap.thread||'');
+ const tapSize=field('Saddle tap size',dims,sizes[ports.tap.size]||'');
+ const inletThread=field('Corporation inlet thread',{A:'CC / AWWA taper',I:'Male IP'},ports.inlet.thread||'');
+ const size=field('Corp inlet size',dims,sizes[ports.inlet.size]||'');
+ const outlet=field('Service outlet size • confirm',dims,sizes[ports.outlet.size]||'');
+ if(ports.issue)el(p,'p','HOLD • '+ports.issue).className='hold';
  const pipe=field('Service pipe',{CTS:'CTS polyethylene',Cu:'Type K / L copper',IPS:'IPS polyethylene',PEP:'ID-controlled PEP'},/\bcts\b/.test(q)&&/\bpoly/.test(q)?'CTS':/\bcopper\b/.test(q)?'Cu':'');
  const joint=field('Connection style',{P:'Pack Joint',Q:'Quick Joint',G:'Grip Joint',U:'Ultra-Tite'},/\bqj\b/.test(q)?'Q':/\bpj\b/.test(q)?'P':/\bgrip joint\b/.test(q)?'G':/\bultra\b/.test(q)?'U':'');
  const id=el(p,'input');id.type='number';id.step='.001';id.placeholder='Actual service tubing ID (inches)';
- const qty=el(p,'input');qty.type='number';qty.min='1';qty.step='1';qty.value=parsed.count||'';qty.setAttribute('aria-label','Number of services');
+ el(p,'p',uncertain?'Confirm quantity • unclear number heard':'Number of services');
+ const qty=el(p,'input');qty.type='number';qty.min='1';qty.step='1';qty.value=uncertain?'':parsed.count;qty.setAttribute('aria-label','Number of services');
  el(p,'p','Review all prefilled values. The selected tap and inlet must be the same size. For a reducer, use the existing saddle check.');
  const b=el(p,'button','Review Ford assembly');b.className='primary';
  const result=el(p,'div');
@@ -951,7 +986,9 @@ function fordService65(raw){
  b.onclick=()=>{
  result.replaceChildren();const note=t=>el(result,'p',t),line=t=>el(result,'div',t).className='fordLine';
  const n=Number(qty.value);if(!Number.isSafeInteger(n)||n<1)return note('Enter a positive whole quantity.');
- if(![main,tap,size,outlet,pipe,joint].every(x=>x.value))return note('Confirm all selections. No default pipe or joint style is assumed.');
+ if(ports.issue&&!ports.issue.startsWith('Confirm each'))return note('HOLD • '+ports.issue+' Edit the request and run it again.');
+ if((tap.value&&inletThread.value&&tap.value!==inletThread.value)||(tapSize.value&&size.value&&tapSize.value!==size.value))return note('HOLD • Tap and inlet must match. Review any adapter separately.');
+ if(![main,tap,tapSize,inletThread,size,outlet,pipe,joint].every(x=>x.value))return note('Confirm all selections. No default pipe or joint style is assumed.');
  if(usa)note('HOLD • Verify USA origin for every item.').className='hold';
  if(main.value!=='existing'){
  const nominal=Object.keys(od62).find(k=>Number(od.value)===Number(od62[k])/100);
@@ -961,7 +998,7 @@ function fordService65(raw){
  pdf('saddle',result);
  }
  const pair=size.value+outlet.value;
- const item=joint.value==='P'&&pipe.value!=='IPS'&&corp62.get(['Ballcorp',tap.value==='A'?'CC':'IP',pair,pipe.value==='PEP'?'PEP':'CTS'].join());
+ const item=joint.value==='P'&&pipe.value!=='IPS'&&corp62.get(['Ballcorp',inletThread.value==='A'?'CC':'IP',pair,pipe.value==='PEP'?'PEP':'CTS'].join());
  if(item?.idr&&!/\bidr[ -]?7\b/.test(q))return note('Confirm IDR7 with the pipe specification before selecting a large PEP stop.');
  if(!item){note('No indexed Ballcorp for these ends and joint. Verify Section A before ordering.').className='hold';pdf('corporation',result);return}
  line(n+' × '+item.sku+' • candidate');note(item.label);
@@ -987,7 +1024,7 @@ for(const [series,pairs] of Object.entries({
   const type=series.startsWith('FB')?'Ballcorp':'Standard',thread=series.includes('110')?'IP':'CC',end=series.endsWith('1')?'PEP':'CTS';
   const idr=end==='PEP'&&+pair[1]>=6;
   const sku=series+'-'+(pair[0]===pair[1]?pair[0]:pair)+(idr?'-IDR7':'')+'-NL';
-  const label=type+' • '+fordDims[pair[0]]+'″ '+(thread==='CC'?'AWWA (CC)':'MIP')+' inlet → '+fordDims[pair[1]]+'″ '+end+' Pack Joint'+(idr?' • IDR7 only':'');
+  const label='Verified catalog row • Ford A • '+type+' • '+fordDims[pair[0]]+'″ '+(thread==='CC'?'AWWA (CC)':'MIP')+' inlet → '+fordDims[pair[1]]+'″ '+end+' Pack Joint'+(idr?' • IDR7 only':'');
   corp62.set([type,thread,pair,end].join(),{sku,label,idr});
   record(sku,label,series==='FB1000'&&pair[0]===pair[1]?'ball':'corporation')
  }
@@ -998,7 +1035,7 @@ function saddle62(series,main,tap,digit){
 }
 for(const series of ['FC101','FC202'])for(const main of Object.keys(od62))for(const tap of ['CC','IP'])for(const digit of '34567'){
  const id=saddle62(series,main,tap,digit);
- record(id,(series==='FC101'?'Single band':'Stainless double-wide band')+' • '+main+'″ C900 PVC • OD '+(+od62[main]/100).toFixed(2)+'″ • '+fordDims[digit]+'″ '+(tap==='IP'?'FIP':'CC')+' tap'+(series==='FC101'&&digit==='5'?' • contact factory for availability':''),'saddle')
+ record(id,'Catalog-derived • Ford AA • '+(series==='FC101'?'Single band':'Stainless double-wide band')+' • '+main+'″ C900 PVC • OD '+(+od62[main]/100).toFixed(2)+'″ • '+fordDims[digit]+'″ '+(tap==='IP'?'FIP':'CC')+' tap'+(series==='FC101'&&digit==='5'?' • contact factory for availability':''),'saddle')
 }
 function fordQuick65(q,raw){
  q=q.replace(/\bc\s+c\b/g,'cc').replace(/\bi\s+p\b/g,'ip').replace(/\bc\s+t\s+s\b/g,'cts').replace(/\bfc[ -]*(101|202)\b/g,'fc$1').replace(/(\d)″/g,'$1 inch ').replace(/\bthree quarters\b/g,'3/4').replace(/3\/4s\b/g,'3/4').replace(/\bball[ -]+corp\b/g,'ballcorp').replace(/\bc[ -]nine hundred\b|\bc9 hundred\b/g,'c900');
@@ -1007,12 +1044,14 @@ function fordQuick65(q,raw){
  
  if((!saddle&&!corp)||/\b(curb|mj|inserta|harco|fernco|bushing)\b/.test(q))return false;
  const parsed=fordCount65(q);q=parsed.q;
- const hold=(txt)=>{ask(txt);if(saddle)pdf('saddle');if(corp)pdf('corporation');return true};
+ const hold=(txt)=>{ask('Manual review • '+txt);if(saddle)pdf('saddle');if(corp)pdf('corporation');return true};
  if(/\b(?:usa|domestic|ais|baba)\b/.test(q)&&!usa)return hold('Origin needs verification. Say “all USA fittings” to enable USA review.');
  if(/\b(?:g|q|grip|quick)[ -]?joint\b/.test(q))return hold('Check the exact joint in Section A. No Pack Joint substitution.');
  if(q.includes('unsupportedfraction'))return hold('Enter fractions using a slash.');
  if(/\b(?:tapping sleeve|fcd\d+|fs\d+|mueller|mcdonald|romac|smith.blair)\b/.test(q))return hold('Check the requested brand or series separately.');
- if(!parsed.count)return hold('Specify one positive whole service quantity.');
+ const ports=fordPorts66(q);
+ if(ports.issue)return hold('HOLD • '+ports.issue);
+ if(!parsed.count)return hold('Confirm one whole quantity, for example quantity three.');
  if(parsed.count>1)q=q.replace(/\bsaddles\b/g,'saddle').replace(/\bstops\b/g,'stop');
  if(/\b(qj|quick|ultra|compression|grip|push|flare|flared|solder|punch|tapping|coupling|adapter|mueller|mcdonald|romac)\b/.test(q))return hold('Check this style separately. No Pack Joint substitution.');
  if(/\b(import\w*|without|exclude|not|qty|quantity|no|except|each|saddles|corps|stops)\b/.test(q.replace(/no[ -]lead/g,'')))return hold('Check scope and suffix. Enter one connection at a time.');
@@ -1064,6 +1103,7 @@ function fordQuick65(q,raw){
   }
   if(!hits.length)return hold('No indexed Ford stop for '+fordDims[a]+'″ inlet → '+fordDims[b]+'″ outlet. Verify Section A. No substitution.');
   lines.push(hits.join('\n\nOR\n\n'));
+  if(saddle&&(!ports.tap.thread||!ports.inlet.thread))lines.unshift('Confirm matching saddle tap and stop inlet • '+fordDims[a]+'″ '+thread+' assumed for preview.');
   if(!ball&&!std)lines.push('Confirm valve style. Options are alternatives.');
   if(!diff)lines.push('Confirm equal inlet and outlet sizes.');
   if(!/\bpj\b/.test(q))lines.push('Confirm Pack Joint before ordering.');
@@ -1085,8 +1125,10 @@ function lookup(){
  const speech=/\bsaddle\b/i.test(raw)&&/\bcurb[ -]*stop\b/i.test(raw)?raw.replace(/″/g, " inch ").replace(/\b(?:c|see)[ -]+nine[ -]+hundred\b/ig,"C900").replace(/\b(eight|four|six|ten|twelve|one|two)[‐‑–—-]inch\b/ig,"$1 inch"):raw;
  let q=spokenNumbers(norm(speech)).replace(/\bm\s+j\b/g,"mj");
 
- if(/\b(saddle|bushing)\b/.test(q)&&/\b(existing|already|bushing|reduce|reducing)\b/.test(q)&&fordCount65(q).count!==1)return ask('Check existing saddle reductions one at a time. Enter one tap and one inlet.');
+
+ if(/\b(saddle|bushing)\b/.test(q)&&(/\b(curb|existing|installed|already|bushing|reduce|reducing)\b/.test(q)||(!/\bc900\b/.test(q)&&/\b(have|got|to|into|for)\b/.test(q)))&&fordCount65(q).count!==1)return ask('Manual review • Check one existing connection or curb assembly at a time.');
  if((!/\bc900\b/.test(q)||/\b(existing|installed|bushing|reduce|reducing)\b/.test(q))&&saddleReview(raw))return;
+
  if(serviceSpan(q,raw))return;
  if(fordQuick65(fordSpeech65(q),raw))return;
  if(fordBuilder(raw))return;
