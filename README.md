@@ -8,3 +8,5 @@ Important: current dataset contains coding logic, not a complete verified Ford c
 ## Local tests
 
 Use Node 24, run `npm ci --ignore-scripts`, then `npm test`. See [V67 R1 candidate review](V67_R1.md) for the change log, test results, and limitations.
+
+For the V67 readiness branch, run `npm run test:legacy` from a clone with history to compare the original smoke page against V66. See [release-readiness report](V67_RELEASE_READINESS.md) for the version test process, evidence, and remaining gates.
