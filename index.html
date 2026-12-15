@@ -85,6 +85,28 @@ function ctsPolyPair(q){
  if(pair.length!==2||pair.some(end=>!/\bcts\b/.test(end)||!/\b(?:poly|polyethylene)\b/.test(end)||/\b(?:copper|pvc|ips|pep|iron)\b/.test(end)))return null;
  return pair.map(requestedSize)
 }
+// Ford HDPE Insert Stiffener product sheet, March 18, 2025.
+function showOneInchCtsInserts(){
+ const parts={'9':'INSERT-52','11':'INSERT-82-200'};
+ const box=document.createElement('div');box.className='boxOption';
+ const intro=document.createElement('p');
+ intro.textContent='Ford insert candidates: DR9 → INSERT-52; DR11 → INSERT-82-200. Check each pipe marking and actual inside diameter.';
+ box.append(intro);
+ const fields=[1,2].map(n=>{
+  const label=document.createElement('label');label.textContent='Poly end '+n+' tubing DR ';
+  const select=document.createElement('select');select.setAttribute('aria-label','Poly end '+n+' tubing DR');
+  select.add(new Option('Choose from pipe marking',''));select.add(new Option('DR9','9'));select.add(new Option('DR11','11'));
+  label.append(select);box.append(label);return select
+ });
+ const result=document.createElement('p');result.setAttribute('role','status');box.append(result);
+ const update=()=>{
+  if(fields.some(f=>!Object.hasOwn(parts,f.value))){result.textContent='No insert selected. Confirm DR on both ends.';return}
+  const [a,b]=fields.map(f=>parts[f.value]);
+  result.textContent=(a===b?'2 × '+a:'End 1: 1 × '+a+'; End 2: 1 × '+b)+' • Candidates, verify actual tubing ID and fit before ordering.';
+ };
+ fields.forEach(f=>f.addEventListener('change',update));update();
+ pdf('ctsInsertDr',box);out.append(box)
+}
 function couplingLookup(q,s){
  let cs=twoConnections(q); if(q.includes("both ends")&&cs.length===1)cs=[cs[0],cs[0]];
  if(cs.length===0){out.textContent="Tell me the coupling connection: CTS, PEP, PVC/IPS, or iron pipe.";return}
@@ -99,6 +121,8 @@ function couplingLookup(q,s){
   const note=document.createElement('p');note.className='hold';
   note.textContent=bothPoly?'2 stiffener inserts to verify per coupling • one per CTS poly end. Confirm the tubing’s actual inside diameter and joint fit before choosing a Ford part number.':'Stiffeners requested • verify which ends are plastic and confirm the actual tubing inside diameter at each plastic end. No stiffener part number selected.';
   out.append(note);pdf('insert');
+  if(bothPoly&&s==='1')showOneInchCtsInserts();
+
  }
 }
 function saddleLookup(){ask("Check the main OD and tap in Ford AA.");pdf("saddle")}
@@ -409,6 +433,7 @@ const docs={
  ball:['Ballcorp • FB1000','submittals/FB1000-xx-NL.pdf'],
  mp:['Minneapolis curb stops • B44-M','submittals/B44-xxxM-NL.pdf'],
  insert:['Insert stiffeners','submittals/Insert-xx.pdf'],
+ ctsInsertDr:['CTS HDPE DR9 / DR11 insert chart','resources/Flyers__Brochures/HDPE-Insert-Stiffener.pdf'],
  brass:['Brass couplings • J','catalog/j/Brass-Couplings-Catalog.pdf'],
  saddle:['Saddles & tapping sleeves • AA','catalog/aa/Tapping-Sleeve-Brass-Saddle-Catalog.pdf#page=31'],
  corporation:['Corporation stops • A','catalog/a/Corporation-Stop-Catalog.pdf'],
