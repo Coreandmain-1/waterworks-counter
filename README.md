@@ -4,3 +4,7 @@ Mobile-first Ford brass counter assistant.
 Current MVP recognizes corp stops, curb stops and couplers plus common Ford connection/size codes. It accepts a request through the web UI or the `?q=` URL parameter so an iPhone Shortcut can pass dictated text into the app.
 
 Important: current dataset contains coding logic, not a complete verified Ford catalog. Exact catalog numbers should not be represented as verified until official catalog data is loaded.
+
+## Local tests
+
+Use Node 24, run `npm ci --ignore-scripts`, then `npm test`. See [V67 R1 candidate review](V67_R1.md) for the change log, test results, and limitations.

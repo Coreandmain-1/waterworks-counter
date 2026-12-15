@@ -1,0 +1,15 @@
+{
+  "name": "waterworks-counter",
+  "version": "0.67.0-r1",
+  "private": true,
+  "description": "Waterworks Counter local regression checks; not a deployment package",
+  "scripts": {
+    "test": "node verify.cjs && node --test --test-reporter=tap tests/v67-r1.test.cjs"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0"
+  }
+}
