@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>Waterworks Counter</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;background:#0b1220;color:#fff}main{max-width:680px;margin:auto;padding:28px 18px}.card{background:#162033;border:1px solid #31415f;border-radius:18px;padding:20px;margin:16px 0}h1{font-size:28px;margin:8px 0}textarea{box-sizing:border-box;width:100%;min-height:120px;border-radius:14px;padding:14px;font-size:18px}button{width:100%;padding:16px;margin-top:12px;border:0;border-radius:14px;font-size:18px;font-weight:700}.primary{background:#fff;color:#0b1220}.secondary{background:#263653;color:#fff}.result{white-space:pre-wrap;font-size:18px;line-height:1.5}.part{font-size:26px;font-weight:800}.small{opacity:.75;font-size:14px} .parts-box{background:#f8fafc;color:#12213a;border:2px solid #9fb4d4;border-radius:16px;padding:16px;margin-top:16px}.parts-box h2{margin:0 0 10px;font-size:20px}.parts-box table{width:100%;border-collapse:collapse;font-size:15px}.parts-box th,.parts-box td{text-align:left;padding:9px 6px;border-bottom:1px solid #d5dfeb;overflow-wrap:normal;word-break:normal;vertical-align:top}.parts-box th:first-child,.parts-box td:first-child{width:30%;min-width:76px}.parts-box th:nth-child(2),.parts-box td:nth-child(2){width:15%;min-width:42px;white-space:nowrap}.parts-box th:last-child,.parts-box td:last-child{overflow-wrap:anywhere}.parts-box .note{font-size:13px;margin-top:12px;color:#43536a}.parts-box{overflow-x:auto}.result{overflow-wrap:anywhere}.parts-box td{overflow-wrap:anywhere}button{cursor:pointer}.pdf,summary{display:block;color:#92dafa;padding:12px 0;cursor:pointer}summary{display:list-item;font-weight:650}#brands{white-space:pre-line;line-height:1.8}details.card{padding:6px 16px}details p{line-height:1.5}.hold{background:#ffdf97;color:#392908;padding:10px;border-radius:10px;margin-bottom:10px;font-size:14px}.boxOption{border-top:1px solid #49637b;margin-top:14px;padding-top:12px}select{display:block;width:100%;font-size:16px;padding:10px;margin:10px 0;border-radius:8px}#originToggle{width:20px;height:20px;vertical-align:middle;accent-color:#ffc451}#jobStatus{margin:8px 0 16px;font-size:14px;line-height:1.45;color:#c7d9ed}.serviceForm{margin:16px 0;font-size:15px}.serviceForm label{display:block;margin-bottom:14px}.serviceForm input[type=number]{box-sizing:border-box;width:100%;padding:10px;border-radius:8px;font-size:16px;margin-bottom:16px}.serviceResult{border-top:2px solid #92dafa;padding-top:14px;line-height:1.5}.serviceResult strong{color:#92dafa}.fordConfig{white-space:normal;line-height:1.4}.fordConfig label{display:block;font-size:14px;color:#bdd1e5;min-width:0}.fordPort:not([hidden]){display:grid;grid-template-columns:2fr 3fr;gap:9px}.fordConfig input{padding:12px;box-sizing:border-box;width:100%;border-radius:9px;font-size:16px}.fordConfig select{min-width:0;color:#162033;background:white}.fordConfig p{font-size:15px}.fordLine{padding:10px;border-radius:8px;background:#213953;color:#a5e4ff;font-weight:bold;margin:6px 0;overflow-wrap:anywhere}</style></head><body><main><h1>Waterworks Counter</h1><div class="small">Ford brass and MJ fitting assistant</div><div class="card"><label><input id="originToggle" type="checkbox"> <b>USA fittings only</b></label><div id="jobStatus" aria-live="polite"></div><textarea aria-label="Part request" id="q" placeholder="Try “5614 curb box 7 feet” or “all USA fittings”"></textarea><button class="primary" onclick="runJob()">Find Part</button><button class="secondary" onclick="voice()">🎙 Speak Request</button><button class="secondary" onclick="clearResult();if(/\b(saddle|corp|corporation|ballcorp)\b/i.test(input.value)){openFord65(input.value)}else fordBuilder(input.value,true);out.scrollIntoView({block:'start'})">Ford connection builder</button><button class="secondary" onclick="clearResult();openFord65(input.value);out.scrollIntoView({block:'start'})">Ford saddle &amp; corp builder</button></div><div class="card"><strong>Result</strong><div id="out" aria-live="polite" class="result">Enter or speak a request.</div></div><section id="partsBox" class="parts-box" hidden><h2>Parts List</h2><div id="partsRows"></div><div class="note">Candidates only. Verify catalog availability, pressure rating and local specifications before ordering.</div></section><details class="card"><summary>Ford drawings &amp; catalogs</summary><p>Enter a complete number above, like B44-444M-NL. Quick index covers selected Ford stops, C900 saddles and inlet bushings.</p><div id="library"></div></details>
-<details class="card"><summary>Branch manufacturer preferences</summary><div id="brands"></div><p>USA and import options vary. Check stock, origin and project requirements separately.</p></details><div class="small">ASSEMBLY-67-R1-MJ-ALLOCATION · Development candidate. Confirm dimensions, catalog numbers and local specifications before ordering.</div><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>Waterworks Counter</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;background:#0b1220;color:#fff}main{max-width:680px;margin:auto;padding:28px 18px}.card{background:#162033;border:1px solid #31415f;border-radius:18px;padding:20px;margin:16px 0}h1{font-size:28px;margin:8px 0}textarea{box-sizing:border-box;width:100%;min-height:120px;border-radius:14px;padding:14px;font-size:18px}button{width:100%;padding:16px;margin-top:12px;border:0;border-radius:14px;font-size:18px;font-weight:700}.primary{background:#fff;color:#0b1220}.secondary{background:#263653;color:#fff}.result{white-space:pre-wrap;font-size:18px;line-height:1.5}.part{font-size:26px;font-weight:800}.small{opacity:.75;font-size:14px} .parts-box{background:#f8fafc;color:#12213a;border:2px solid #9fb4d4;border-radius:16px;padding:16px;margin-top:16px}.parts-box h2{margin:0 0 10px;font-size:20px}.parts-box table{width:100%;border-collapse:collapse;font-size:15px}.parts-box th,.parts-box td{text-align:left;padding:9px 6px;border-bottom:1px solid #d5dfeb;overflow-wrap:normal;word-break:normal;vertical-align:top}.parts-box th:first-child,.parts-box td:first-child{width:30%;min-width:76px}.parts-box th:nth-child(2),.parts-box td:nth-child(2){width:15%;min-width:42px;white-space:nowrap}.parts-box th:last-child,.parts-box td:last-child{overflow-wrap:anywhere}.parts-box .note{font-size:13px;margin-top:12px;color:#43536a}.parts-box{overflow-x:auto}.result{overflow-wrap:anywhere}.parts-box td{overflow-wrap:anywhere}button{cursor:pointer}.pdf,summary{display:block;color:#92dafa;padding:12px 0;cursor:pointer}summary{display:list-item;font-weight:650}#brands{white-space:pre-line;line-height:1.8}details.card{padding:6px 16px}details p{line-height:1.5}.hold{background:#ffdf97;color:#392908;padding:10px;border-radius:10px;margin-bottom:10px;font-size:14px}.boxOption{border-top:1px solid #49637b;margin-top:14px;padding-top:12px}select{display:block;width:100%;font-size:16px;padding:10px;margin:10px 0;border-radius:8px}#originToggle{width:20px;height:20px;vertical-align:middle;accent-color:#ffc451}#jobStatus{margin:8px 0 16px;font-size:14px;line-height:1.45;color:#c7d9ed}.serviceForm{margin:16px 0;font-size:15px}.serviceForm label{display:block;margin-bottom:14px}.serviceForm input[type=number]{box-sizing:border-box;width:100%;padding:10px;border-radius:8px;font-size:16px;margin-bottom:16px}.serviceResult{border-top:2px solid #92dafa;padding-top:14px;line-height:1.5}.serviceResult strong{color:#92dafa}.fordConfig{white-space:normal;line-height:1.4}.fordConfig label{display:block;font-size:14px;color:#bdd1e5;min-width:0}.fordPort:not([hidden]){display:grid;grid-template-columns:2fr 3fr;gap:9px}.fordConfig input{padding:12px;box-sizing:border-box;width:100%;border-radius:9px;font-size:16px}.fordConfig select{min-width:0;color:#162033;background:white}.fordConfig p{font-size:15px}.fordLine{padding:10px;border-radius:8px;background:#213953;color:#a5e4ff;font-weight:bold;margin:6px 0;overflow-wrap:anywhere}.pick68{display:grid;gap:6px;margin-bottom:10px}.pick68>div,.counterOptions{padding:10px 12px;border-radius:10px;background:#102237;border:1px solid #304c68}.pick68>div{font-weight:650}.counterOptions{margin:10px 0;font-size:15px}.counterOptions summary{cursor:pointer;color:#a5dcff;font-weight:650}.counterOptions[open] summary{margin-bottom:10px}#out{overflow-wrap:anywhere}#out .pdf{display:block}#out .hold{white-space:normal}#fitReference{margin-top:12px;white-space:pre-line;line-height:1.55;color:#ffe1a3;background:#312b24;border-left:3px solid #efb353;padding:12px;border-radius:6px}.pick68>div:first-child{color:#9ae8d5}#out .counterOptions{white-space:normal}#out .counterOptions>div{white-space:pre-line}.counterOptions .serviceForm{padding:0}#out .serviceResult .boxOption{margin:6px 0;padding:10px}#out .serviceResult .pdf{font-size:13px;margin:3px 0}#out .counterOptions summary{min-height:22px}textarea{min-height:80px}</style></head><body><main><h1>Waterworks Counter</h1><div class="small">Parts and quantities • counter lookup</div><div class="card"><label><input id="originToggle" type="checkbox"> <b>USA fittings only</b></label><div id="jobStatus" aria-live="polite"></div><textarea aria-label="Part request" id="q" placeholder="Try 1 inch CTS poly by 1 inch CTS poly with stiffeners"></textarea><button class="primary" onclick="runJob()">Find Part</button><button class="secondary" onclick="voice()">🎙 Speak Request</button><details class="counterOptions"><summary>Ford builders</summary><button class="secondary" onclick="clearResult();if(/\b(saddle|corp|corporation|ballcorp)\b/i.test(input.value)){openFord65(input.value)}else fordBuilder(input.value,true);out.scrollIntoView({block:'start'})">Ford connection builder</button><button class="secondary" onclick="clearResult();openFord65(input.value);out.scrollIntoView({block:'start'})">Ford saddle &amp; corp builder</button></details></div><div class="card"><strong>Result</strong><div id="out" aria-live="polite" class="result">Enter or speak a request.</div><aside id="fitReference" aria-live="polite" hidden></aside></div><section id="partsBox" class="parts-box" hidden><h2>Parts List</h2><div id="partsRows"></div><div class="note">Candidates only. Verify catalog availability, pressure rating and local specifications before ordering.</div></section><details class="card"><summary>Ford drawings &amp; catalogs</summary><p>Enter a complete number above, like B44-444M-NL. Quick index covers selected Ford stops, C900 saddles and inlet bushings.</p><div id="library"></div></details>
+<details class="card"><summary>Branch manufacturer preferences</summary><div id="brands"></div><p>USA and import options vary. Check stock, origin and project requirements separately.</p></details><div class="small">ASSEMBLY-68 · Development candidate. Confirm dimensions, catalog numbers and local specifications before ordering.</div><script>
 const out=document.getElementById("out");
 const sizes={"1/2":"1","5/8":"2","3/4":"3","1":"4","1-1/4":"5","1-1/2":"6","2":"7","2-1/2":"8"};
 const codeSize=Object.fromEntries(Object.entries(sizes).map(([k,v])=>[v,k]));
@@ -383,6 +383,7 @@ function ferncoLookup(q){
 }
 const input=document.getElementById("q");
 function clearResult(message=""){
+ const fit=document.getElementById('fitReference');fit.hidden=true;fit.replaceChildren();
  document.getElementById("partsBox").hidden=true;
  document.getElementById("partsRows").replaceChildren();
  out.textContent=message;
@@ -504,7 +505,7 @@ function branch(raw,q){
   const n=Object.entries({3:'3/4',4:'1',5:'1-1/4',6:'1-1/2',7:'2'}).find(([,s])=>s===clean.replace(' ','-'));
   if(n&&/\bcurb\b/.test(q)&&/\bcts\b/.test(q)&&/\bpj\b/.test(q)&&/\bboth\b/.test(q)&&!/\bone[- ]half/i.test(raw)){
    const id='B44-'+n[0].repeat(3)+'M-NL';
-   ask('Confirm valve, inlet and outlet are all '+n[1]+'″.',[['Show equal-size Ford entry',id]]);
+   if(references(id)){out.append(document.createTextNode('\nEqual-size valve and both ends • '+n[1]+'″.'));return true}
   }else ask('Confirm valve size and both end sizes. For example, 1 inch Minneapolis curb stop CTS Pack Joint both ends. Check reducing models separately.');
   pdf('mp');return true
  }
@@ -542,8 +543,63 @@ function jobCommand(raw){
  if(!rest)ask('USA fittings required for this job. Say “clear USA” when finished.');
  return rest
 }
+// V68 • keep this shortcut narrow. Mixed materials, other joints and unknown IDs must not inherit a CTS insert.
+function counterInserts(q){
+ if((!wantsCouplingInserts(q)&&(!/\b(?:coupling|coupler|by|to|x)\b/.test(q)||/\b(?:no|omit|exclude|without|except|stiffeners?)\b/.test(q)))||!/\bcts\b/.test(q)||!/\bpoly(?:ethylene)?\b/.test(q)||/\b(?:mj|curb|saddle|corp|tee|elbow|adapter|fernco|bushing|copper|pvc|ips|pep|iron)\b/.test(q))return false;
+ const hold=text=>{ask(text);pdf('insert');return true};
+ if(/\b(?:qj|quick|grip|gj|compression|ultra|threaded|flare|push)\b/.test(q))return hold('Check the specified joint style. No Pack Joint insert selected.');
+ const ids=[];
+ const clean=q.replace(/\b(?:inside diameter|id)\s*(?:of|is|=|:)?\s*(\d*\.\d+)|(?<![\d.])(\d*\.\d+)\s*(?:inch\s*)?(?:id|inside diameter)\b/g,(_,a,b)=>{ids.push(Number(a||b));return ' '}).replace(/\s+/g,' ').trim();
+ const pair=ctsPolyPair(clean);
+ if(!pair&&!/\bcoupl(?:ing|er)\b/.test(clean))return false;
+ const s=requestedSize(clean),row=inserts.CTS[sizes[s]],sku=couplingSame.cts[s];
+ if(pair&&(!s||pair.some(x=>x!==s)))return hold('Confirm both sizes. Unequal CTS poly ends require a reducing coupling check.');
+ const nums=[...clean.matchAll(/\b(?:\d+[ -])?\d+\/\d+\b|\b\d+(?:\.\d+)?\b/g)].map(m=>m[0].replace(' ','-'));
+ const rest=clean.replace(/\b(?:\d+[ -])?\d+\/\d+\b|\b\d+\b/g,' ').replace(/\b(?:i|need|give|me|a|an|please|ford|inch|inches|cts|poly|polyethylene|by|to|x|coupling|coupler|pj|with|and|insert|inserts|stiffeners?|both|ends|on|for|the|same)\b/g,'').replace(/[\s,×]/g,'');
+ if(!sku||!row||rest||(!pair&&/\b(?:by|to|x)\b|×/.test(clean))||nums.length!==(pair?2:1)||nums.some(n=>n!==s))return hold('Check both sizes and joint style. Enter one straight CTS poly coupling at a time.');
+ const [diam,code]=row;
+ const matched=ids.length&&ids.length<=2&&ids.every(v=>v===Number(diam));
+ const both=pair||/\bboth ends\b/.test(clean);
+ const lines=['1 × '+sku+' • '+s+'″ CTS Pack Joint coupling'];
+ if(ids.length&&!matched)lines.push('Insert on hold • supplied ID does not match the indexed pair. Check each end.');
+ else if(matched&&both)lines.push('2 × INSERT-'+code+' • ID match '+diam+'″');
+ else {
+  const fit=document.getElementById('fitReference');fit.hidden=false;
+  fit.textContent='Fit reference only • '+(both?'':'if both ends are CTS poly and ')+ 'ID '+diam+'″ on both ends\n2 × INSERT-'+code+' • Pack Joint only';
+ }
+ lines.push(both?'2 stiffener inserts to verify per coupling • one per poly end.':'Verify which ends are plastic. One insert per compatible poly end.');
+ out.textContent=lines.join('\n');pdf('insert');pdf('brass');return true
+}
+function foldOptions(node,title){
+ const group=document.createElement('details'),summary=document.createElement('summary');
+ group.className='counterOptions';summary.textContent=title;node.before(group);group.append(summary,node);return group
+}
+function counterResult(){
+ const box=document.querySelector('#partsBox');
+ if(!box.hidden&&box.querySelector('td')&&/^MJ ASSEMBLY/.test(out.textContent)){
+  const original=document.createElement('div');original.textContent=out.textContent;
+  const summary=document.createElement('div');summary.className='pick68';if(original.textContent.includes('EA unclear'))summary.append('EA unclear • brand pending');
+  const items=[...box.querySelectorAll('tr')].filter(r=>r.querySelector('td'));
+  for(const r of items){
+   const [name,qty,spec]=[...r.cells].map(c=>c.textContent);
+   const line=document.createElement('div');
+   line.textContent=qty+' × '+(name==='MJ fitting'?spec:name==='T-head bolts and nuts'?name+' • '+spec:name);
+   if(name==='MJ gaskets'||name==='MJ glands'||name.startsWith('Restraint'))line.textContent+=' • '+spec.split(' — ')[0];
+   summary.append(line)
+  }
+  out.replaceChildren(summary,document.createTextNode('Preliminary • check OD, ratings, included hardware and unverified models below.'),original);
+  foldOptions(original,'Joint calculations and checks');
+  if(original.textContent.includes('EA unclear')){
+   const choose=document.createElement('button');choose.className='secondary';choose.textContent='Use EBAA restraints';
+   choose.onclick=()=>{input.value=input.value.replace(/\be\.?\s*a\.?(?=\s+restraints?\b)/i,'EBAA');runJob()};out.append(choose)
+  }
+ }
+ const links=[...out.children].filter(n=>n.matches('a.pdf'));
+ if(links.length){const docs=document.createElement('div');out.append(docs);docs.append(...links);foldOptions(docs,'Manufacturer sheets')}
+}
+
 function runJob(){
- try{lookup()}finally{
+ try{lookup();counterResult()}finally{
   if(usa){
    const note=document.createElement('div');note.className='hold';
    note.textContent='USA REQUIRED • Review only. Hold any item without verified origin. AIS / BABA compliance is not established.';
@@ -642,10 +698,9 @@ function clarifyMJ(raw,q){
   if(/\b(?:no|not|without|exclude|except)\b.{0,12}\be\.?\s*a\b/i.test(corrected)||/\d+\s*e\.?\s*a\b/i.test(corrected)){
    ask('Check the restraint request. EA can mean each. Specify the brand and quantity separately.');return true
   }
-  ask((corrected!==raw?'Heard “band” as “bend” for this MJ elbow.\n':'')+'Did you mean EBAA restraints?',[
-   ['Yes, use EBAA',corrected.replace(ea,'EBAA')],
-   ['No brand preference',corrected.replace(ea,'').replace(/\s+/g,' ')]
-  ]);return true
+  // EA alone cannot select a manufacturer. Keep all other quantity and allocation checks.
+  if(/\b(?:stargrip|star|ebaa|megalug)\b/.test(q)){ask('Multiple restraint names heard. Confirm the brand.');return true}
+  return false
  }
  return false
 }
@@ -716,10 +771,12 @@ function serviceSpan(q,raw){
  const family=field('Saddle series',['Ford FC202','Ford FC101','Other / verify'],/fc\s*202\b/.test(q)?'Ford FC202':/fc\s*101\b/.test(q)?'Ford FC101':'');
  const tap=field('Saddle tap / corporation inlet',['CC / AWWA','IP'],cc?'CC / AWWA':ip?'IP':'');
  const corp=field('Corporation stop',['Ford Ballcorp','Other / verify'],/\bball\s*corp\b/.test(q)?'Ford Ballcorp':'');
- const outlet=field('Corporation outlet',['CTS Pack Joint','Other / verify'],special?'Other / verify':/\bcorp(?: stop)? (?:cts pj|pj cts)\b/.test(q)?'CTS Pack Joint':'');
+ const outlet=field('Corporation outlet',['CTS Pack Joint','Other / verify'],special?'Other / verify':/\b(?:ball\s*)?corp(?: stop)? (?:cts pj|pj cts)\b/.test(q)?'CTS Pack Joint':'');
  const pattern=field('Ford curb stop pattern',['Minneapolis','Standard','Other / verify'],/\b(minneapolis|mpls)\b/.test(q)?'Minneapolis':/\bstandard (?:ford )?curb/.test(q)?'Standard':'');
  const ends=field('Curb stop connections',['CTS Pack Joint both ends','Other / verify'],special?'Other / verify':/\bcurb[ -]*stop (?:with )?(?:cts pj|pj cts) (?:on )?both ends\b/.test(q)?'CTS Pack Joint both ends':'');
  const equal=field('Tap, valve and both ends equal service size?',['Yes','No / verify separately']);
+ // Only link all service sizes on a positive, explicit instruction.
+ if(main&&size&&copper&&!special&&/\b(?:all (?:service )?(?:ends|connections|sizes) (?:equal|same size)|all same size)\b/.test(q)&&!/\b(?:different|mixed|except|reduce|larger|smaller|unequal)\b/.test(q)&&dim.filter(n=>n===main).length===1&&dim.filter(n=>n===size).length===1&&!/\d/.test(q.replace(/\b(?:fc\s*(?:101|202)|c900)\b/g,'').replace(/(?:\d+[ -])?\d+\/\d+\s*inch|\d+\s*inch/g,'').replace(/\b\d+\s*(?:ft|feet|foot)\b/g,'')))equal.value='Yes';
  const ft=document.createElement('input');ft.type='number';ft.min='0';ft.step='any';ft.placeholder='Tubing length in feet • optional';ft.setAttribute('aria-label',ft.placeholder);ft.value=length;form.append(ft);
  const include=document.createElement('input');include.type='checkbox';include.checked=box;
  const boxLabel=document.createElement('label');boxLabel.append(include,' Include AY McDonald curb box');form.append(boxLabel);
@@ -740,19 +797,21 @@ function serviceSpan(q,raw){
 
   const curb=known&&pattern.value==='Minneapolis'&&ends.value==='CTS Pack Joint both ends'?'B44-'+digit.repeat(3)+'M-NL':'Check pattern and both ends';
   const pipe=mat.value==='Copper'&&sz?sz+'″ copper • '+(Number(ft.value)>0?ft.value+' ft':'length needed')+' • confirm tubing type':'Confirm material and size';
-  list.textContent='PRELIMINARY • 1 SERVICE\n'+(usa?'HOLD • Verify USA origin for every line.\n':'')+'Confirm project specifications, pressure, dimensions and accessories before ordering.';
+  list.textContent='One service • pending choices shown below.';
   function line(name,value,key){
    const row=document.createElement('div');row.className='boxOption';
    const title=document.createElement('strong');title.textContent=name;row.append(title,document.createElement('br'),value);
-   if(key)pdf(key,row);list.append(row)
+   if(key&&/\b(?:FC\d|FB\d|B44-)/.test(value))pdf(key,row);list.append(row)
   }
   line('1 × Saddle',[family.value,m.value?m.value+'″ C900':'',tap.value,saddle].filter(Boolean).join(' • '),'saddle');line('1 × Corporation stop',[corp.value,outlet.value,ball].filter(Boolean).join(' • '),ball.startsWith('FB1000')?'ball':'corporation');
   line('Service tubing',pipe);line('1 × Ford curb stop',[pattern.value,ends.value,curb].filter(Boolean).join(' • '),curb.startsWith('B44')?'mp':'curb');
   if(include.checked)line('1 × AY McDonald curb box','Confirm base thread and length separately. Check 5614A / 5615A.');
-  line('Accessories to review','Confirm supports, inserts and any extra connections against the selected products. No accessory quantities assumed.');
+  line('Before ordering','Confirm pressure, approvals and accessories. Use service options for exact variants.');
  }
  for(const selector of [m,s,mat])selector.oninput=()=>{equal.value=''};
- form.oninput=draw;form.onchange=draw;draw();return true
+ form.oninput=draw;form.onchange=draw;draw();
+ if(main&&size&&copper){out.append(form);foldOptions(form,'Choose service options or edit sizes')}
+ return true
 }
 
 // Ford Section J. Each pair is an explicit catalog row, never a generated cross product.
@@ -965,8 +1024,13 @@ function saddleReview(raw,manual=false){
    pdf('corporation',result)
   }else note('Bushing check only. Choose service size and Ballcorp outlet material for a stop lookup.');
   note('Preliminary only. Confirm saddle and stop compatibility, local bushing approval, pressure and clearance before ordering.');
-  result.scrollIntoView?.({block:'nearest'})
+  if(!auto)result.scrollIntoView?.({block:'nearest'})
  };
+ let auto=false;
+ if(!manual&&/^\s*(?:i (?:already )?have (?:a |an )?)?(?:1-1\/[24]|3\/4|1\/2|1|2)\s*(?:inch\s*)?(?:cc|awwa|ip|fip)\s+saddle\s+(?:to|for|and need a)\s+(?:1-1\/[24]|3\/4|1\/2|1|2)\s*(?:inch\s*)?(?:cc|awwa|ip|mip)\s+(?:corp|ballcorp)(?: stop)?\s*$/.test(q)&&[a,b,x,y].every(c=>c.value)&&!/\b(?:mip\s+saddle|fip\s+(?:corp|inlet)|without|except|omit|no|not)\b/.test(q)){
+  auto=true;btn.click();auto=false;
+  const controls=document.createElement('div');controls.append(...Array.from(panel.children).filter(c=>c!==result));panel.append(controls);foldOptions(controls,'Edit connections or add a service line')
+ }
  return true
 }
 
@@ -1242,6 +1306,7 @@ function lookup(){
  if(serviceSpan(q,raw))return;
  if(fordQuick65(fordSpeech65(q),raw))return;
  if(fordBuilder(raw))return;
+ if(counterInserts(q))return;
  if(ayBox(raw))return;
  if(branch(raw,q))return;
  if(/\bm\s*g\b/i.test(q))return ask("Did you mean MJ (mechanical joint)?",[["Yes, use MJ",raw.replace(/\bm\s*g\b/ig,"MJ")]]);
@@ -1251,6 +1316,7 @@ function lookup(){
   if(mergedDiameter(q))return;
  }
  if(clarifyMJ(raw,q))return;
+ if(/\b(?:mj|mechanical joint)\b/.test(q))q=q.replace(/\b(?:di|dip)\b(?!\s*od\b)/g,'ductile iron');
  if(/\b(?:mj|mechanical joint)\b/.test(q)){
   q=q.replace(/(\b(?:90|45)(?:\s*°|\s*[- ]?\s*degrees?)?\s+)band(s?)\b/g,'$1bend$2');
   if(/\b(?:ebaa|megalug)\b/.test(q)&&/\bstar\s*(?:grips?|pipe)\b/.test(q))return ask("Two restraint brands heard. Choose EBAA or StarGrip for this lookup.");
@@ -1258,7 +1324,10 @@ function lookup(){
  if(/\b(?:mj|mechanical joint)\b/.test(q)&&/\b(?:corp|curb|saddle|harco|inserta)\b/.test(q))return ask("Enter each product family separately.");
  if(/\b(?:mj|mechanical joint)\b/.test(q)&&!/\b(?:inserta|insert a|harco)\b/.test(q)){
   if(/\b(?:ebaa|megalug|stargrip)\b/.test(q)&&!/\b(?:tee|bend|elbow|valve|fitting|90|45|mjang22half|mjang11quarter|22|11|cap|plug|coupling|cross)s?\b/.test(q)&&!/\b(no|without)\b/.test(q))return directRestraintLookup(q);
-  return mjChecked(q);
+  const ambiguousEA=/\be\.?\s*a\.?(?=\s+restraints?\b)/i.test(raw);
+  mjChecked(q.replace(/\be\.?\s*a\.?(?=\s+restraints?\b)/i,''));
+  if(ambiguousEA&&!document.querySelector('#partsBox').hidden)out.append(document.createTextNode('\nEA unclear • no restraint brand selected. Specify EBAA or StarGrip for a model.'));
+  return;
  }
  if(/corp|curb|coupl|saddle/.test(q)&&!/\b(?:harco|inserta|repair|gxg)\b/.test(q)){
   if(/\b(?:qj|quick joint|ultra|push fit|compression)\b/.test(q))return ask("That joint style is not mapped here. Check its Ford catalog entry. No Pack Joint substitution.");
