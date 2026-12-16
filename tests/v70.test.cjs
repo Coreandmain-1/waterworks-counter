@@ -59,3 +59,16 @@ for(const mark of ['"','″','”',' inch'])for(const url of [true,false]){
   }finally{w.close()}
  })
 }
+
+for(const url of [true,false])test('GTS dictation clarification preserves CTS stiffeners '+url,()=>{
+ const q='1" GTS poly by 1" CTS poly coupler with stiffeners'
+ const w=new JSDOM(html,{runScripts:'dangerously',url:'https://fixture.invalid/'+(url?'?q='+encodeURIComponent(q):'')}).window,d=w.document
+ try{
+  if(!url){d.querySelector('#q').value=q;d.querySelector('button.primary').click()}
+  assert.match(d.querySelector('#out').textContent,/GTS heard/)
+  assert.doesNotMatch(d.querySelector('#out').textContent,/C44-44-NL|INSERT-/)
+  const confirm=[...d.querySelectorAll('#out button')].find(b=>b.textContent==='Yes, use CTS poly')
+  assert.ok(confirm);confirm.click()
+  assert.match(d.querySelector('#out').textContent,/C44-44-NL.*DR9 → 2 × INSERT-52.*DR11 → 2 × INSERT-82-200/s)
+ }finally{w.close()}
+})
