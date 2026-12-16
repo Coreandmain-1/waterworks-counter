@@ -4,7 +4,7 @@
   "private": true,
   "description": "Waterworks Counter local regression checks; not a deployment package",
   "scripts": {
-    "test": "node verify.cjs && node --test --test-reporter=tap tests/v67-r1.test.cjs tests/v67-readiness.test.cjs tests/v67-connection-holds.test.cjs tests/v67-mj-allocation.test.cjs tests/v67-coupling-stiffeners.test.cjs tests/v68-counter.test.cjs tests/v69-saddles.test.cjs",
+    "test": "node verify.cjs && node --test --test-reporter=tap tests/v67-r1.test.cjs tests/v67-readiness.test.cjs tests/v67-connection-holds.test.cjs tests/v67-mj-allocation.test.cjs tests/v67-coupling-stiffeners.test.cjs tests/v68-counter.test.cjs tests/v69-saddles.test.cjs tests/v69-mj-wording.test.cjs tests/v70.test.cjs",
     "test:legacy": "node tests/compare-legacy-smoke.cjs"
   },
   "engines": {
