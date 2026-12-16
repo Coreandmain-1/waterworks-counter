@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>Waterworks Counter</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;background:#0b1220;color:#fff}main{max-width:680px;margin:auto;padding:28px 18px}.card{background:#162033;border:1px solid #31415f;border-radius:18px;padding:20px;margin:16px 0}h1{font-size:28px;margin:8px 0}textarea{box-sizing:border-box;width:100%;min-height:120px;border-radius:14px;padding:14px;font-size:18px}button{width:100%;padding:16px;margin-top:12px;border:0;border-radius:14px;font-size:18px;font-weight:700}.primary{background:#fff;color:#0b1220}.secondary{background:#263653;color:#fff}.result{white-space:pre-wrap;font-size:18px;line-height:1.5}.part{font-size:26px;font-weight:800}.small{opacity:.75;font-size:14px} .parts-box{background:#f8fafc;color:#12213a;border:2px solid #9fb4d4;border-radius:16px;padding:16px;margin-top:16px}.parts-box h2{margin:0 0 10px;font-size:20px}.parts-box table{width:100%;border-collapse:collapse;font-size:15px}.parts-box th,.parts-box td{text-align:left;padding:9px 6px;border-bottom:1px solid #d5dfeb;overflow-wrap:normal;word-break:normal;vertical-align:top}.parts-box th:first-child,.parts-box td:first-child{width:30%;min-width:76px}.parts-box th:nth-child(2),.parts-box td:nth-child(2){width:15%;min-width:42px;white-space:nowrap}.parts-box th:last-child,.parts-box td:last-child{overflow-wrap:anywhere}.parts-box .note{font-size:13px;margin-top:12px;color:#43536a}.parts-box{overflow-x:auto}.result{overflow-wrap:anywhere}.parts-box td{overflow-wrap:anywhere}button{cursor:pointer}.pdf,summary{display:block;color:#92dafa;padding:12px 0;cursor:pointer}summary{display:list-item;font-weight:650}#brands{white-space:pre-line;line-height:1.8}details.card{padding:6px 16px}details p{line-height:1.5}.hold{background:#ffdf97;color:#392908;padding:10px;border-radius:10px;margin-bottom:10px;font-size:14px}.boxOption{border-top:1px solid #49637b;margin-top:14px;padding-top:12px}select{display:block;width:100%;font-size:16px;padding:10px;margin:10px 0;border-radius:8px}#originToggle{width:20px;height:20px;vertical-align:middle;accent-color:#ffc451}#jobStatus{margin:8px 0 16px;font-size:14px;line-height:1.45;color:#c7d9ed}.serviceForm{margin:16px 0;font-size:15px}.serviceForm label{display:block;margin-bottom:14px}.serviceForm input[type=number]{box-sizing:border-box;width:100%;padding:10px;border-radius:8px;font-size:16px;margin-bottom:16px}.serviceResult{border-top:2px solid #92dafa;padding-top:14px;line-height:1.5}.serviceResult strong{color:#92dafa}.fordConfig{white-space:normal;line-height:1.4}.fordConfig label{display:block;font-size:14px;color:#bdd1e5;min-width:0}.fordPort:not([hidden]){display:grid;grid-template-columns:2fr 3fr;gap:9px}.fordConfig input{padding:12px;box-sizing:border-box;width:100%;border-radius:9px;font-size:16px}.fordConfig select{min-width:0;color:#162033;background:white}.fordConfig p{font-size:15px}.fordLine{padding:10px;border-radius:8px;background:#213953;color:#a5e4ff;font-weight:bold;margin:6px 0;overflow-wrap:anywhere}.pick68{display:grid;gap:6px;margin-bottom:10px}.pick68>div,.counterOptions{padding:10px 12px;border-radius:10px;background:#102237;border:1px solid #304c68}.pick68>div{font-weight:650}.counterOptions{margin:10px 0;font-size:15px}.counterOptions summary{cursor:pointer;color:#a5dcff;font-weight:650}.counterOptions[open] summary{margin-bottom:10px}#out{overflow-wrap:anywhere}#out .pdf{display:block}#out .hold{white-space:normal}#fitReference{margin-top:12px;white-space:pre-line;line-height:1.55;color:#ffe1a3;background:#312b24;border-left:3px solid #efb353;padding:12px;border-radius:6px}.pick68>div:first-child{color:#9ae8d5}#out .counterOptions{white-space:normal}#out .counterOptions>div{white-space:pre-line}.counterOptions .serviceForm{padding:0}#out .serviceResult .boxOption{margin:6px 0;padding:10px}#out .serviceResult .pdf{font-size:13px;margin:3px 0}#out .counterOptions summary{min-height:22px}textarea{min-height:80px}</style></head><body><main><h1>Waterworks Counter</h1><div class="small">Parts and quantities • counter lookup</div><div class="card"><label><input id="originToggle" type="checkbox"> <b>USA fittings only</b></label><div id="jobStatus" aria-live="polite"></div><textarea aria-label="Part request" id="q" placeholder="Try 1 inch CTS poly by 1 inch CTS poly with stiffeners"></textarea><button class="primary" onclick="runJob()">Find Part</button><button class="secondary" onclick="voice()">🎙 Speak Request</button><details class="counterOptions"><summary>Ford builders</summary><button class="secondary" onclick="clearResult();if(/\b(saddle|corp|corporation|ballcorp)\b/i.test(input.value)){openFord65(input.value)}else fordBuilder(input.value,true);out.scrollIntoView({block:'start'})">Ford connection builder</button><button class="secondary" onclick="clearResult();openFord65(input.value);out.scrollIntoView({block:'start'})">Ford saddle &amp; corp builder</button></details></div><div class="card"><strong>Result</strong><div id="out" aria-live="polite" class="result">Enter or speak a request.</div><aside id="fitReference" aria-live="polite" hidden></aside></div><section id="partsBox" class="parts-box" hidden><h2>Parts List</h2><div id="partsRows"></div><div class="note">Candidates only. Verify catalog availability, pressure rating and local specifications before ordering.</div></section><details class="card"><summary>Ford drawings &amp; catalogs</summary><p>Enter a complete number above, like B44-444M-NL. Quick index covers selected Ford stops, C900 saddles and inlet bushings.</p><div id="library"></div></details>
-<details class="card"><summary>Branch manufacturer preferences</summary><div id="brands"></div><p>USA and import options vary. Check stock, origin and project requirements separately.</p></details><div class="small">ASSEMBLY-68 · Development candidate. Confirm dimensions, catalog numbers and local specifications before ordering.</div><script>
+<details class="card"><summary>Branch manufacturer preferences</summary><div id="brands"></div><p>USA and import options vary. Check stock, origin and project requirements separately.</p></details><div class="small">ASSEMBLY-69 · Development candidate. Confirm dimensions, catalog numbers and local specifications before ordering.</div><script>
 const out=document.getElementById("out");
 const sizes={"1/2":"1","5/8":"2","3/4":"3","1":"4","1-1/4":"5","1-1/2":"6","2":"7","2-1/2":"8"};
 const codeSize=Object.fromEntries(Object.entries(sizes).map(([k,v])=>[v,k]));
@@ -435,6 +435,59 @@ record('C44-44-NL','1″ × 1″ CTS Pack Joint coupling','brass');
 record('C46-44-NL','1″ CTS × 1″ PEP Pack Joint coupling','brass');
 for(const suffix of ['','-Q'])record('INSERT-53-72'+suffix,'Insert stiffener • check pipe type, inside diameter and joint style in the table. Keep the -Q and standard versions separate.','insert');
 // Treat explicitly requested numbers as identities, not hints for a similar SKU.
+// Ford AA-12/13, February 2026. Explicit rows only. Do not infer adjacent SKUs.
+const brass69=new Set('S70-201 S70-203 S70-204 S70-205 S70-206 S70-253 S70-254 S70-255 S70-301 S70-303 S70-304 S70-401 S70-403 S70-404 S70-406 S70-407 S70-503 S70-504 S70-601 S70-603 S70-604 S70-606 S70-607 S70-801 S70-803 S70-804 S70-806 S70-807 S71-201 S71-203 S71-204 S71-205 S71-206 S71-253 S71-254 S71-255 S71-301 S71-303 S71-304 S71-307 S71-401 S71-403 S71-404 S71-406 S71-407 S71-503 S71-504 S71-601 S71-603 S71-604 S71-606 S71-607 S71-801 S71-803 S71-804 S71-806 S71-807 S90-201 S90-203 S90-401 S90-403 S90-404 S90-406 S90-407 S90-601 S90-603 S90-604 S90-606 S90-607 S90-801 S90-803 S90-804 S90-806 S90-807 S902-403 S902-404 S902-406 S902-407 S902-603 S902-604 S902-606 S902-607 S902-803 S902-804 S902-806 S902-807 S91-201 S91-203 S91-401 S91-403 S91-404 S91-406 S91-407 S91-601 S91-603 S91-604 S91-606 S91-607 S91-801 S91-803 S91-804 S91-806 S91-807 S912-403 S912-404 S912-406 S912-407 S912-603 S912-604 S912-606 S912-607 S912-803 S912-804 S912-806 S912-807'.split(' '));
+const steel69={2:'2.375',2.5:'2.875',3:'3.50',4:'4.50',5:'5.563',6:'6.625',8:'8.625',10:'10.75',12:'12.75'};
+const dips69={2:'2.50',4:'4.80',6:'6.90',8:'9.05',10:'11.10',12:'13.20'};
+function saddle69(q){
+ const reply=t=>{out.textContent=t;pdf('saddle');return true};
+ const hold=()=>reply('HOLD • No exact match in the indexed Ford rows. Verify series, main OD and tap in Section AA. No substitution.');
+ let s=q.replace(/[″"]/g,' inch ').replace(/\bo\.?\s*d\b\.?|outside diameter/g,'od').replace(/\s+/g,' ').trim();
+ s=s.replace(/(\d)-inch\b/g,'$1 inch').replace(/\b(\d+) point (\d) (\d)\b/g,'$1.$2$3')
+ .replace(/^(?:(?:i need|give me|a|an|ford|all) )*brass saddle (?:for|on) (?:a |an )?([\d /-]+ inch (?:ips|steel od|c900|cast iron od)(?: pvc)?(?: main)?)(.*)$/,'$1 brass saddle$2')
+ .replace(/\bwith (?:a |an )?/,'with ').replace(/ inch (?:tap |outlet )?(cc|ip|awwa|fip) (?:thread|threads)$/,' inch $1')
+ .replace(/,? what could it be$/,'').trim();
+ const rev=s.match(/^(?:(?:what|is|could|it|be|pipe|a|an|i|measured|at|have|of|identify|the|od|size|with|for) )*(\d+(?:\.\d+)?)(?: (?:inch|inches|od|pipe|what|could|it|be|is|this|size|main))*$/);
+ if(rev&&/\bod\b/.test(s)){
+  const value=+rev[1],options=[];
+  for(const [name,t] of [['IPS PVC / IPS HDPE / standard steel',steel69],['DI / C900 PVC / DIPS HDPE',dips69],['SDR35 sewer PVC',{4:4.215,6:6.275,8:8.4,10:10.5,12:12.5}],['Copper',{0.5:.625,.75:.875,1:1.125,1.25:1.375,1.5:1.625,2:2.125}]]){
+   for(const [n,v] of Object.entries(t))if(+v===value)options.push(n+'″ '+(t===dips69&&n==='2'?'cast-iron OD PVC':name))
+  }
+  if([4.8,6.9,9.05,11.1,13.2].includes(value))options.push('Older cast iron also possible');
+  out.textContent=[value+'″ OD • reference only',...options,options.length?'Confirm material and measured OD before selection.':'No exact reference match. Check measured OD and material.'].join('\n');return true
+ }
+ const exact=s.match(/^(?:(?:decode|lookup|look up|find|ford|what is|a|saddle|part number) )*s[ -]?(70|71|902?|912?)[ -]?(\d{3})$/);
+ function showBrass(id){
+  if(!brass69.has(id))return hold();
+  const [family,tail]=id.split('-'),n=Number(tail.slice(0,-1))/10;
+  return reply(id+' • Ford AA listed brass saddle'+(family.length===4?' • two-piece bolted':'')+'\n'+n+'″ PVC • '+(family[1]==='7'?'steel OD '+steel69[n]:'cast iron OD '+dips69[n])+'″\n'+fordDims[tail[2]]+'″ '+(family[2]==='0'?'CC / AWWA tapered':'IP / iron pipe thread')+' outlet\nConfirm actual OD and availability.')
+ }
+ if(exact)return showBrass('S'+exact[1]+'-'+exact[2]);
+ if(/\bs[ -]?[79][01]/.test(s)&&!/\bsaddle\b/.test(s))return hold();
+ if(/\bsaddle\b/.test(s)&&/\b(?:brass|s[ -]?[79][01]\d*)\b/.test(s)){
+  const ask=s.match(/^(?:(?:i need|give me|a|an|ford) )*(2-1\/2|2 1\/2|\d+) inch (ips|steel od|c900|cast iron od)(?: pvc)?(?: main)? (?:ford )?(?:all )?(?:brass )?(?:(?:s(70|71|902?|912?)) )?saddle (?:with )?(?:a )?(1-1\/2|1 1\/2|1-1\/4|1 1\/4|1\/2|3\/4|1|2) inch (cc|awwa|ip|fip)(?: tap| outlet)?$/);
+  if(!ask){
+   const partial=s.match(/^(2|3|4|5|6|8) inch (ips|c900)(?: pvc)?(?: main)? brass saddle$/);
+   if(partial){
+    const od=(partial[2]==='ips'?steel69:dips69)[partial[1]];
+    if(od&&!(partial[2]==='c900'&&partial[1]==='2'))return reply(od+'″ OD • Ford brass saddle • specify outlet size and CC or IP thread.');
+   }
+   return hold()
+  }
+  const main=ask[1].includes('/')?2.5:+ask[1],steel=['ips','steel od'].includes(ask[2]);
+  const base=(steel?'7':'9')+(['cc','awwa'].includes(ask[5])?'0':'1');
+  if(ask[3]&&!ask[3].startsWith(base)||ask[2]==='c900'&&main<4)return hold();
+  const tail='-'+main*10+fordDims.indexOf(ask[4].replace(' ','-'));
+  if(!ask[3]&&brass69.has('S'+base+tail)&&brass69.has('S'+base+'2'+tail))return reply('Ford brass options • confirm construction\nS'+base+tail+' • hinged\nS'+base+'2'+tail+' • two-piece bolted\nVerify actual pipe OD.');
+  return showBrass('S'+(ask[3]||base)+tail)
+ }
+ if(/\bod\b/.test(s)&&/\b(?:fc\s*202|saddle)\b/.test(s)){
+  const m=s.match(/^(?:ford )?(\d+\.\d+)(?: inch)? od c900 fc\s*202 saddle (3\/4|1|1-1\/2|2) inch (cc|ip)$/);
+  if(!m||!Object.values(od62).some(v=>+v/100===+m[1]))return hold();
+  return references('FC202-'+Math.round(+m[1]*100)+'-'+m[3]+fordDims.indexOf(m[2]))
+ }
+ return false
+}
 function fordExactRequest(raw){
  const text=raw.trim().replace(/^(?:(?:DECODE|LOOK UP|LOOKUP|FIND|FORD|PART NUMBER|SUBMITTAL FOR)\s+)+/i,'');
  const sku=text.match(/\b(?:FC(?:101|202)[\s‐‑–-]*\d+[\s‐‑–-]*(?:CC|IP)\d+(?:[‐‑–-][a-z\d]+)*|F(?:BRW|B)?(?:1000|1100|1001|1101)[\s‐‑–-]*\d+(?:[‐‑–-][a-z\d]+)+)\b/i)?.[0];
@@ -450,7 +503,7 @@ function references(raw){
  const found=listed.get(code);
  if(found){
   if(fordSourceReview.has(found.id)){ask(fordSourceMessage);pdf(found.key);return true}
-  out.textContent=found.id+'\n'+found.label+(found.key==='saddle'?'\nDerived from OD and tap tables. Verify exact variant and availability.':'\nListed in Ford documentation. Verify the application and availability.');
+  out.textContent=found.id+'\n'+found.label+(found.key==='saddle'?'\nDerived from OD and tap tables. CC = AWWA tapered, IP = iron pipe thread. Verify exact variant and availability.':'\nListed in Ford documentation. Verify the application and availability.');
   pdf(found.key);return true
  }
  const saddle=code.match(/^(FC(?:101|202))(480|690|905|1110|1320)(CC|IP)([3-7])$/);
@@ -1315,6 +1368,7 @@ function lookup(){
  const angleSpeech=/\b(?:m\s*j|mechanical joint)\b/i.test(speech)?speech.replace(/\btwenty[ -]+two\s+and\s+(?:a\s+)?half\b(?=\s*(?:°|deg(?:rees?)?\b|bends?\b|elbows?\b))/gi,'22.5'):speech;
  let q=spokenNumbers(norm(angleSpeech)).replace(/\bm\s+j\b/g,"mj");
  if(badQuantityNotation(q))return ask(/\b(?:mj|mechanical joint)\b/.test(q)?'Use whole fitting quantities (1 to 999). Check signed, fractional or conflicting counts.':'Confirm a positive whole quantity (1 to 999); no signed, fractional or conflicting counts.');
+ if(saddle69(q))return;
  if(fordExactRequest(raw))return;
  if(ipsCounter(q))return;
  if(/\b(?:ford|corp|ballcorp|saddle|curb|fc101|fc202)\b/.test(q)){
