@@ -625,6 +625,29 @@ function inserts70(ends){
  });
  return [...lines,...Array.from(totals,([id,n])=>n+' × INSERT-'+id),'Check actual inside diameter and joint approval before ordering.']
 }
+
+function ctsCouplingParts70(q){
+ if(!/\bcoupl(?:ing|er)\b/.test(q)||!/\bcts\b/.test(q)||!/\b(?:poly|polyethylene|copper)\b/.test(q))return false;
+ if(/\b(?:mj|saddle|corp|curb|fernco|ips|pep|pvc|repair|tee|elbow|adapter|qj|ultra|grip|flare)\b/.test(q))return false;
+ const clean=q.replace(/^(?:(?:i need|give me|please|a|an|ford|straight)\s+)+/,'').replace(/\b(?:pj|coupling|coupler|with|and|insert|inserts|stiffeners?)\b/g,' ').replace(/\s+/g,' ').trim();
+ const pieces=clean.split(/\s+(?:by|to|x|×)\s+/);
+ if(pieces.length!==2)return false;
+ const ends=pieces.map(p=>p.match(/^(3\/4|1|1-1\/4|1-1\/2|2) inch cts (copper|poly|polyethylene)(?: dr(9|11))?$/));
+ if(ends.some(e=>!e)||ends[0][1]!==ends[1][1])return false;
+ const size=ends[0][1],sku=couplingSame.cts[size];
+ if(!sku)return false;
+ const poly=ends.filter(e=>e[2]!=='copper'),row=insert70.CTS[9][size];
+ if(poly.some(e=>e[3]==='11')||poly.length&&!row)return false;
+ const rows=[['Ford coupling','1',sku]];
+ if(poly.length)rows.push(['Insert stiffener',String(poly.length),'INSERT-'+row[0]+' — CTS DR9; confirm pipe ID']);
+ out.textContent=rows.map(r=>r[1]+' × '+r[2]).join('\n');
+ const table=document.createElement('table'),header=table.insertRow();
+ for(const name of ['Part','Qty','Part number / status']){const th=document.createElement('th');th.textContent=name;header.append(th)}
+ for(const row of rows){const tr=table.insertRow();for(const value of row)tr.insertCell().textContent=value}
+ document.getElementById('partsRows').replaceChildren(table);document.getElementById('partsBox').hidden=false;
+ pdf('brass');if(poly.length)pdf('hdpe70');return true
+}
+
 function connections70(q){
  const t=q.replace(/[″"]/g,' inch ').replace(/(\d)-inch/g,'$1 inch').replace(/(\d) (1\/[24])/g,'$1-$2')
  .replace(/\bs?d[ -]?r[ -]?(\d+)/g,'dr$1').replace(/\bipt\b/g,'ip').replace(/\b(cc|ip|awwa) threads?\b/g,'$1').replace(/[,;]+/g,' ').replace(/\s+/g,' ').trim();
@@ -1463,6 +1486,7 @@ function lookup(){
  if(/\b(?:saddle|curb|corp|ballcorp)\b/.test(q)&&/\b(?:poly|hdpe|polyethylene|pvc service|ips)\b/.test(q)){
   const veto=fordConnectionHold(q);if(veto)return fordSafetyHold(veto)
  }
+ if(ctsCouplingParts70(q))return;
  if(connections70(q))return;
  if(ipsCounter(q))return;
  if(/\b(?:ford|corp|ballcorp|saddle|curb|fc101|fc202)\b/.test(q)){
