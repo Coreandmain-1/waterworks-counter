@@ -606,7 +606,7 @@ function jobCommand(raw){
 // Values keyed by material, DR and size. Ford HDPE flyer and Section A.
 // Explicit CTS DR9 and DR11 use the HDPE flyer only. Keep plain CTS on ID review.
 const insert70={
- CTS:{9:{'3/4':['51','0.679'],1:['52','0.849']},11:{'3/4':['81-200','0.705']}},
+ CTS:{9:{'3/4':['51','0.679'],1:['52','0.849']},11:{'3/4':['81-200','0.705'],1:['82-200','0.909']}},
  IPS:{
  '9':{'3/4':['71','0.802'],'1':['72-DR9','1.005'],'1-1/2':['74-DR9','1.453'],'2':['75-DR9','1.815']},
  '11':{'1/2':['51','0.679'],'3/4':['52','0.849'],'1':['53-72','1.061'],'1-1/4':['73-DR11','1.340'],'1-1/2':['74-DR11','1.533'],'2':['75-DR11','1.917']}
@@ -627,7 +627,7 @@ function inserts70(ends){
 }
 
 function ctsCouplingParts70(q){
- if(!/\bcoupl(?:ing|er)s?\b/.test(q)||!/\bcts\b/.test(q)||!/\b(?:poly|polyethylene|copper)\b/.test(q))return false;
+ if((!/\bcoupl(?:ing|er)s?\b/.test(q)&&!(wantsCouplingInserts(q)&&ctsPolyPair(q)))||!/\bcts\b/.test(q)||!/\b(?:poly|polyethylene|copper)\b/.test(q))return false;
  if(/\b(?:mj|saddle|corp|curb|fernco|ips|pep|pvc|repair|tee|elbow|adapter|qj|ultra|grip|flare)\b/.test(q))return false;
  const qty=q.match(/\b(\d+)\s+(?=(?:3\/4|1-1\/4|1-1\/2|1|2)\s+inch\b)/);
  const count=qty?Number(qty[1]):1;
@@ -645,13 +645,26 @@ function ctsCouplingParts70(q){
  const poly=ends.filter(e=>e[2]!=='copper'),row=inserts.CTS[sizes[size]];
  if(poly.some(e=>e[3]==='11')||poly.length&&!row)return false;
  const rows=[['Ford coupling',String(count),sku]];
- if(poly.length)rows.push(['Insert stiffener',String(poly.length*count),'INSERT-'+row[1]+' — CTS DR9; confirm pipe ID']);
- out.textContent=rows.map(r=>r[1]+' × '+r[2]).join('\n');
+ const choices=size==='1'&&poly.length===2&&poly.every(e=>!e[3]);
+ if(choices){
+  const n=String(2*count), alternatives='DR9: INSERT-52 or DR11: INSERT-82-200 — confirm actual tubing ID';
+  rows.push(['Insert stiffener (choose one option)',n,alternatives]);
+  out.textContent=count+' × '+sku+'\n'+n+' stiffener inserts to verify. Choose ONE option by tubing DR: DR9 → '+n+' × INSERT-52; DR11 → '+n+' × INSERT-82-200.';
+  const fit=document.getElementById('fitReference');fit.hidden=false;
+  fit.textContent='Ford CTS HDPE reference only: DR9 average ID 0.849″; DR11 average ID 0.909″. Verify the actual pipe markings and inside diameter.';
+ }else{
+  if(poly.length)rows.push(['Insert stiffener',String(poly.length*count),'INSERT-'+row[1]+' — CTS DR9; confirm pipe ID']);
+  out.textContent=rows.map(r=>r[1]+' × '+r[2]).join('\n');
+  if(!poly.length&&wantsCouplingInserts(q))out.textContent+='\nNo inserts selected for copper. Verify which ends are plastic.';
+ }
+ renderFordRows70(rows);
+ pdf('brass');if(poly.length)pdf('hdpe70');return true
+}
+function renderFordRows70(rows){
  const table=document.createElement('table'),header=table.insertRow();
  for(const name of ['Part','Qty','Part number / status']){const th=document.createElement('th');th.textContent=name;header.append(th)}
  for(const row of rows){const tr=table.insertRow();for(const value of row)tr.insertCell().textContent=value}
  document.getElementById('partsRows').replaceChildren(table);document.getElementById('partsBox').hidden=false;
- pdf('brass');if(poly.length)pdf('hdpe70');return true
 }
 
 function connections70(q){
@@ -703,7 +716,12 @@ function connections70(q){
  if(ends.some(e=>e.family!==a.family||e.size!==a.size||!e.row))return say(['HOLD • No automatic substitution for mixed sizes, families or unlisted DR.'],'insert');
  const mixed=ends.some(e=>e.dr!==a.dr),sku=couplingSame[a.family==='CTS'?'cts':'pvc'][a.size];
  const lines=[ends.map(e=>e.label).join(' → ')];
- if(fitting)lines.push(mixed?'No automatic coupling selection • verify compatibility across both DRs.':'1 × '+sku+' • Ford Pack Joint coupling candidate');
+ if(fitting)lines.push(mixed||!sku?'No automatic coupling selection • verify compatibility across both ends.':'1 × '+sku+' • Ford Pack Joint coupling candidate');
+ const totals=new Map();
+ for(const e of ends)totals.set(e.row[0],(totals.get(e.row[0])||0)+1);
+ const rows=fitting&&!mixed&&sku?[['Ford coupling','1',sku]]:[];
+ for(const [id,n] of totals)rows.push(['Insert stiffener',String(n),'INSERT-'+id]);
+ renderFordRows70(rows);
  return say([...lines,...inserts70(ends)],'insert')
 }
 

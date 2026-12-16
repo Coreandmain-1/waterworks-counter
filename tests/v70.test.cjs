@@ -59,3 +59,29 @@ for(const mark of ['"','″','”',' inch'])for(const url of [true,false]){
   }finally{w.close()}
  })
 }
+
+for(const url of [true,false])test('Ford insert report agrees with bottom Parts List and clears holds '+(url?'URL':'button'),()=>{
+ const plain='1" CTS poly by 1" CTS poly coupler with stiffeners';
+ const w=new JSDOM(html,{runScripts:'dangerously',url:'https://fixture.invalid/'+(url?'?q='+encodeURIComponent(plain):'')}).window,d=w.document;
+ const run=q=>{d.querySelector('#q').value=q;d.querySelector('button.primary').click()};
+ const rows=()=>[...d.querySelectorAll('#partsRows tr')].slice(1).map(tr=>[...tr.cells].map(c=>c.textContent));
+ try{
+  if(!url)run(plain);
+  assert.equal(d.querySelector('#partsBox').hidden,false);
+  assert.match(d.querySelector('#out').textContent,/Choose ONE.*DR9.*DR11/s);
+  assert.deepEqual(rows().map(r=>r.slice(0,2)),[['Ford coupling','1'],['Insert stiffener (choose one option)','2']]);
+  assert.match(rows()[1][2],/DR9: INSERT-52.*DR11: INSERT-82-200/);
+  for(const [q,want] of [
+   [cts,[['Ford coupling','1','C44-44-NL'],['Insert stiffener','2','INSERT-82-200']]],
+   ['1 inch CTS poly DR11 stiffener',[['Insert stiffener','1','INSERT-82-200']]],
+   [ips,[['Insert stiffener','1','INSERT-71'],['Insert stiffener','1','INSERT-52']]],
+   [cts.replace('DR11','DR9'),[['Insert stiffener','1','INSERT-52'],['Insert stiffener','1','INSERT-82-200']]]
+  ]){
+   run(q);assert.equal(d.querySelector('#partsBox').hidden,false);
+   assert.deepEqual(rows(),want);
+   for(const [_,n,sku] of want)assert.ok(d.querySelector('#out').textContent.includes(n+' × '+sku));
+  }
+  run(cts.replace('DR11','')); assert.match(d.querySelector('#out').textContent,/HOLD/);
+  assert.equal(d.querySelector('#partsBox').hidden,true);assert.deepEqual(rows(),[]);
+ }finally{w.close()}
+});
