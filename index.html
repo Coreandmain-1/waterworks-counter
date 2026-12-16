@@ -86,9 +86,25 @@ function ctsPolyPair(q){
  return pair.map(requestedSize)
 }
 // Ford HDPE Insert Stiffener product sheet, March 18, 2025.
-function showOneInchCtsInserts(){
+function oneInchCtsInsertDrs(q){
+ // Recognize only complete, unambiguous expressions; never spread one end's DR.
+ const end=String.raw`1\s*(?:inch|in\b|["″])?\s*cts\s+(?:poly|polyethylene)\s+s?dr\s*-?\s*(9|11)`;
+ const coupling=String.raw`(?:\s+(?:coupling|coupler))?`;
+ const suffix=String.raw`\s+with\s+(?:insert\s+)?stiffeners?[.!]?$`;
+ const split=q.match(new RegExp('^'+end+String.raw`\s+(?:by|to|x|×)\s+`+end+coupling+suffix));
+ if(split)return [split[1],split[2]];
+ const both=q.match(new RegExp('^'+end+coupling+String.raw`\s+(?:on\s+)?both ends`+suffix));
+ return both?[both[1],both[1]]:null
+}
+function showOneInchCtsInserts(drs){
  const parts={'9':'INSERT-52','11':'INSERT-82-200'};
  const box=document.createElement('div');box.className='boxOption';
+ const describe=([a,b])=>(a===b?'2 × '+a:'End 1: 1 × '+a+'; End 2: 1 × '+b)+' • Per coupling. Verify actual tubing ID and fit before ordering.';
+ if(drs){
+  const result=document.createElement('p');result.setAttribute('role','status');
+  result.textContent=describe(drs.map(dr=>parts[dr]));
+  box.append(result);pdf('ctsInsertDr',box);out.append(box);return
+ }
  const intro=document.createElement('p');
  intro.textContent='Ford insert candidates: DR9 → INSERT-52; DR11 → INSERT-82-200. Check each pipe marking and actual inside diameter.';
  box.append(intro);
@@ -101,8 +117,7 @@ function showOneInchCtsInserts(){
  const result=document.createElement('p');result.setAttribute('role','status');box.append(result);
  const update=()=>{
   if(fields.some(f=>!Object.hasOwn(parts,f.value))){result.textContent='No insert selected. Confirm DR on both ends.';return}
-  const [a,b]=fields.map(f=>parts[f.value]);
-  result.textContent=(a===b?'2 × '+a:'End 1: 1 × '+a+'; End 2: 1 × '+b)+' • Candidates, verify actual tubing ID and fit before ordering.';
+  result.textContent=describe(fields.map(f=>parts[f.value]));
  };
  fields.forEach(f=>f.addEventListener('change',update));update();
  pdf('ctsInsertDr',box);out.append(box)
@@ -120,8 +135,9 @@ function couplingLookup(q,s){
   const bothPoly=cs.every(c=>c==='cts')&&((pair&&pair.every(size=>size===s))||(/\bboth ends\b/.test(q)&&/\b(?:poly|polyethylene)\b/.test(q)&&!/\b(?:copper|pvc|ips|pep|iron)\b/.test(q)));
   const note=document.createElement('p');note.className='hold';
   note.textContent=bothPoly?'2 stiffener inserts to verify per coupling • one per CTS poly end. Confirm the tubing’s actual inside diameter and joint fit before choosing a Ford part number.':'Stiffeners requested • verify which ends are plastic and confirm the actual tubing inside diameter at each plastic end. No stiffener part number selected.';
-  out.append(note);pdf('insert');
-  if(bothPoly&&s==='1')showOneInchCtsInserts();
+  const drs=bothPoly&&s==='1'?oneInchCtsInsertDrs(q):null;
+  if(!drs){out.append(note);pdf('insert')}
+  if(bothPoly&&s==='1')showOneInchCtsInserts(drs);
 
  }
 }
@@ -1287,6 +1303,8 @@ function lookup(){
  }
  if(/corp|curb|coupl|saddle/.test(q)&&!/\b(?:harco|inserta|repair|gxg)\b/.test(q)){
   if(/\b(?:qj|quick joint|ultra|push fit|compression)\b/.test(q))return ask("That joint style is not mapped here. Check its Ford catalog entry. No Pack Joint substitution.");
+  // This exact grammar has already validated both nominal sizes; DR is not a size.
+  if(oneInchCtsInsertDrs(q))return routeRequest(q);
   const dims=[...q.matchAll(/\b(?:\d+[ -])?\d+\/\d+\b|\b\d+(?:\.\d+)?\b/g)].map(m=>m[0].replace(" ","-"));
   const assembly=q.includes("corp")&&(q.includes("curb")||q.includes("saddle"));
   if(assembly && /\b(?:ip|fip|mip|pep|pvc|flare)\b/.test(q))return ask("Mixed service assembly: look up the saddle, stop and each connection separately.");

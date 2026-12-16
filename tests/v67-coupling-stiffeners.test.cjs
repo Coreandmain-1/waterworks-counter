@@ -44,3 +44,35 @@ for(const path of ['URL','Find Part'])test('1 in CTS insert picks use confirmed 
   assert.doesNotMatch(r.textContent,/INSERT-/)
  }finally{w.close()}
 })
+
+for(const path of ['URL','Find Part'])for(const [phrase,expected] of [
+ ['1" CTS poly DR9 by 1" CTS poly DR9 with stiffeners',/2 × INSERT-52\b/],
+ ['1 inch CTS poly SDR 9 to 1 inch CTS poly DR-11 coupling with stiffeners',/End 1: 1 × INSERT-52; End 2: 1 × INSERT-82-200/],
+ ['1 inch CTS poly DR11 coupling both ends with stiffeners',/2 × INSERT-82-200\b/],
+ ['1" CTS poly by 1" CTS poly DR11 with stiffeners',null],
+ ['1" CTS poly DR9 or 11 by 1" CTS poly DR11 with stiffeners',null],
+ ['1" CTS poly DR9 by 1" CTS poly DR9/11 with stiffeners',null],
+ ['1" CTS poly DR9.5 by 1" CTS poly DR9 with stiffeners',null],
+ ['1" CTS poly DR9 by 1" CTS poly DR17 with stiffeners',null]
+])test(path+': one-step lookup: '+phrase,()=>{
+ const w=new JSDOM(html,{runScripts:'dangerously',url:'https://fixture.invalid/'+(path==='URL'?'?q='+encodeURIComponent(phrase):'')}).window
+ try{
+  const d=w.document
+  if(path==='Find Part'){d.querySelector('#q').value=phrase;d.querySelector('button.primary').click()}
+  assert.match(d.querySelector('#out').textContent,/C44-44-NL/)
+  const result=d.querySelector('#out [role="status"]').textContent
+  assert.match(result,expected||/No insert selected/)
+  assert.equal(d.querySelectorAll('#out select').length,expected?0:2)
+ }finally{w.close()}
+})
+
+for(const path of ['URL','Find Part'])test(path+': ratio syntax cannot bypass a reducing connection hold',()=>{
+ const q='1" CTS poly DR9 by 3/4" CTS poly DR11 coupling with stiffeners'
+ const w=new JSDOM(html,{runScripts:'dangerously',url:'https://fixture.invalid/'+(path==='URL'?'?q='+encodeURIComponent(q):'')}).window
+ try{
+  const d=w.document
+  if(path==='Find Part'){d.querySelector('#q').value=q;d.querySelector('button.primary').click()}
+  assert.match(d.querySelector('#out').textContent,/Multiple sizes heard/)
+  assert.doesNotMatch(d.querySelector('#out').textContent,/C44-44-NL|INSERT-/)
+ }finally{w.close()}
+})
