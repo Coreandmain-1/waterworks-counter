@@ -41,3 +41,21 @@ for(const [q,ok,bad] of checks)for(const url of [true,false])test((url?'URL ':'b
   assert.match(result,ok);if(bad)assert.doesNotMatch(result,bad)
  }finally{w.close()}
 })
+
+for(const mark of ['"','″','”',' inch'])for(const url of [true,false]){
+ const q='1'+mark+' CTS poly by 1'+mark+' CTS poly coupler with stiffeners'
+ test((url?'Shortcut ':'Typed ')+q,()=>{
+  const w=new JSDOM(html,{runScripts:'dangerously',url:'https://fixture.invalid/?v=assembly70%0A'+(url?'&q='+encodeURIComponent(q):'')}).window,d=w.document
+  try{
+   if(!url){d.querySelector('#q').value=q;d.querySelector('button.primary').click()}
+   const result=d.querySelector('#out').textContent
+   assert.match(result,/1 × C44-44-NL.*Choose ONE.*DR9 → 2 × INSERT-52.*DR11 → 2 × INSERT-82-200/s)
+   assert.doesNotMatch(result,/0\.875|ID match/)
+   assert.equal(d.querySelector('#fitReference').hidden,false)
+   d.querySelector('#q').value='1 inch CTS poly DR11 coupling with stiffeners'
+   d.querySelector('button.primary').click()
+   assert.doesNotMatch(d.querySelector('#out').textContent,/INSERT-52|Choose ONE/)
+   assert.equal(d.querySelector('#fitReference').hidden,true)
+  }finally{w.close()}
+ })
+}
