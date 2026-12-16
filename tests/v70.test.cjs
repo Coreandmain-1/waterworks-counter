@@ -85,3 +85,20 @@ for(const url of [true,false])test('Ford insert report agrees with bottom Parts 
   assert.equal(d.querySelector('#partsBox').hidden,true);assert.deepEqual(rows(),[]);
  }finally{w.close()}
 });
+
+for(const url of [true,false])test('uniform pipe on all three ends of each tee, not custom allocation '+(url?'URL':'button'),()=>{
+ const q='2 x 6 inch MJ tees, ductile iron on all three ends, with EBAA restraints, gaskets and bolts';
+ const w=new JSDOM(html,{runScripts:'dangerously',url:'https://fixture.invalid/'+(url?'?q='+encodeURIComponent(q):'')}).window,d=w.document;
+ const run=s=>{d.querySelector('#q').value=s;d.querySelector('button.primary').click()};
+ const rows=()=>[...d.querySelectorAll('#partsRows tr')].slice(1).map(tr=>[...tr.cells].map(c=>c.textContent));
+ const confirm=(model)=>{assert.equal(d.querySelector('#partsBox').hidden,false);const b=rows();
+  for(const [name,n,re] of [['MJ fitting','2',/MJ tee/],['Standard MJ gaskets','6',/C900/],['T-head bolts and nuts','36',/3\/4 x 3-1\/2/],['Restraint gland candidates','6',new RegExp(model)]])assert.ok(b.some(([part,qty,s])=>part===name&&qty===n&&re.test(s)),JSON.stringify(b));
+ };
+ try{
+  if(!url)run(q);confirm('1106');
+  run(q.replace('2 x','two').replace('ductile iron','C900').replace('all three ends','all 3 ends'));confirm('2006PV');
+  for(const bad of [q.replace('ductile iron on all three ends','C900 one end and IPS two ends'),q.replace('all three ends','all two ends'),q.replace('ends, with','ends except the branch, with'),q.replace('ductile iron on all three ends','ductile iron on all three ends or C900')]){
+   run(bad);assert.equal(d.querySelector('#partsBox').hidden,true);assert.deepEqual(rows(),[]);
+  }
+ } finally {w.close()}
+});

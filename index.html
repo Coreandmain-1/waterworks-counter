@@ -1621,7 +1621,14 @@ function mjChecked(q){
  const per=shape[0]==="tee"?3:["cap","plug"].includes(shape[0])?1:2;
  if(allocations.some(n=>n<1)||allocations.reduce((a,b)=>a+b,0)>per*qty||allocations.length>1&&allocations.reduce((a,b)=>a+b,0)!==per*qty||per!==2&&q.includes("both sides"))return ask("End counts conflict with the fitting. Specify the pipe for each end.");
  if(qty>1&&/\b(?:ips|sdr)\b/.test(q)&&/\b(?:c900|ductile)\b/.test(q))return ask("Enter mixed-material fittings individually to confirm each end.");
- if(allocations.length&&qty>1)return ask("For multiple fittings, give per-end allocation one fitting at a time.");
+ // On an equal tee, "ductile iron on all 3 ends" is a uniform material, not a custom allocation.
+ const uniformTee=shape[0]==="tee"&&allocations.length===1&&allocations[0]===3
+  &&q.match(/\b(?:c\s*900(?: pvc)?|ductile\s*iron|dip)\s+on\s+all\s+3\s+ends\b/);
+ const outsideAssignment=uniformTee?q.replace(uniformTee[0]," "):"";
+ const wholeTee=!!uniformTee
+  &&!/\b(?:except|only|remaining|different|other|or|not)\b/.test(q)
+  &&!/\b(?:ductile|iron|dip|di|ciod|c\s*900|c\s*905|pvc|pe|hdpe|poly|polyethylene|ips|sdr\d*|ductile|steel|copper)\b/.test(outsideAssignment);
+ if(allocations.length&&qty>1&&!wholeTee)return ask("For multiple fittings, give per-end allocation one fitting at a time.");
  return mjLookup(q,qty,exclude);
 }
 function ferncoChecked(q){
