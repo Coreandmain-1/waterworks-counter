@@ -26,3 +26,17 @@ for(const url of [false,true]){
  check('8 inch MJ 45 degree bend Star Grip restraints DI both sides including bolts and gaskets',o=>assert.match(o.querySelector('.pick68').textContent,/2 × Standard MJ gaskets/))
  check('all USA fittings '+poly,(o,r)=>{assert.match(o.textContent,/USA REQUIRED/);assert.match(r.textContent,/reference only/)})
 }
+for(const [q,expected] of [
+ ['1" IPS poly by 1" IPS poly with stiffeners',/DR9 .*default.*C77-44-NL.*2 × INSERT-72-DR9/s],
+ ['1 inch IPS poly DR11 coupling',/DR11.*INSERT-53-72/s],
+ ['2 inch IPS poly stiffener',/INSERT-75-DR9/],
+ ['3/4 inch IPS poly insert',/INSERT-71/],
+ ['1-1/2 inch IPS HDPE coupling',/INSERT-74-DR9/],
+ ['1-1/4 inch IPS poly insert',/No listed/],
+ ['3 inch IPS poly coupling',/No listed/],
+ ['1 inch IPS poly DR11 by 1 inch IPS poly DR9',/No automatic/],
+ ['1 inch IPS poly to 1 inch CTS poly',/No automatic/]
+])test(q,()=>{
+ const w=new JSDOM(src,{runScripts:'dangerously',url:'https://fixture.invalid/?q='+encodeURIComponent(q)}).window
+ try{assert.match(w.document.querySelector('#out').textContent,expected)}finally{w.close()}
+})
