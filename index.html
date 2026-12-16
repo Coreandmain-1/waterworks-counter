@@ -544,6 +544,28 @@ function jobCommand(raw){
  return rest
 }
 // V68 • keep this shortcut narrow. Mixed materials, other joints and unknown IDs must not inherit a CTS insert.
+// Ford price book G, OD-controlled HDPE only. No interpolated DR9 sizes.
+function ipsCounter(q){
+ if(!/\bips\b/.test(q)||!/\b(poly|polyethylene|hdpe)\b/.test(q)||/\b(mj|tee|saddle|curb|corp|ballcorp|fernco|valve|elbow|service|adapter)\b/.test(q))return false;
+ const pair=/\b(?:by|x|to)\b|×/.test(q), coupling=pair||/\bcoupl(?:ing|er)\b/.test(q);
+ if(!coupling&&!/\b(?:insert|stiffener)s?\b/.test(q))return false;
+ const hold=msg=>{ask(msg);return true};
+ const drs=[],dims=[];
+ const rest=q.replace(/\bs?d[ -]?r[ -]?(\d+)\b/g,(_,v)=>{drs.push(v);return ' '})
+ .replace(/(?<![\d./-])(?:\d+[ -])?\d+\/\d+\b|\b\d+\b/g,n=>{dims.push(n.replace(' ','-'));return ' '})
+ .replace(/\b(?:i|need|give|me|please|a|an|the|ford|inch|inches|ips|poly|polyethylene|hdpe|by|x|to|coupling|coupler|pj|with|and|insert|inserts|stiffeners?|both|ends|on|for|same)\b/g,'').replace(/[\s,×]/g,'');
+ const dr=drs[0]||'9',s=dims[0];
+ if(rest||!['9','11'].includes(dr)||drs.some(v=>v!==dr)||dims.length!==(pair?2:1)||dims.some(v=>v!==s))return hold('Check IPS size, DR and connection. No automatic substitution.');
+ const row=({
+ '9':{'3/4':['71','0.802'],'1':['72-DR9','1.005'],'1-1/2':['74-DR9','1.453'],'2':['75-DR9','1.815']},
+ '11':{'1/2':['51','0.679'],'3/4':['52','0.849'],'1':['53-72','1.061'],'1-1/4':['73-DR11','1.340'],'1-1/2':['74-DR11','1.533'],'2':['75-DR11','1.917']}
+ })[dr][s];
+ if(!row)return hold('No listed branch insert for '+s+'″ IPS DR'+dr+' • poly through 2″ only. Check catalog.');
+ const lines=[s+'″ IPS HDPE DR'+dr+(drs.length?'':' • branch default')];
+ if(coupling)lines.push('1 × '+couplingSame.pvc[s]+' • Pack Joint coupling candidate');
+ lines.push((coupling||/\bboth ends\b/.test(q)?'2 × ':'1 × ')+'INSERT-'+row[0]+' • one per IPS poly end','Verify fit before ordering • Ford average ID '+row[1]+'″');
+ out.textContent=lines.join('\n');return true
+}
 function counterInserts(q){
  if((!wantsCouplingInserts(q)&&(!/\b(?:coupling|coupler|by|to|x)\b/.test(q)||/\b(?:no|omit|exclude|without|except|stiffeners?)\b/.test(q)))||!/\bcts\b/.test(q)||!/\bpoly(?:ethylene)?\b/.test(q)||/\b(?:mj|curb|saddle|corp|tee|elbow|adapter|fernco|bushing|copper|pvc|ips|pep|iron)\b/.test(q))return false;
  const hold=text=>{ask(text);pdf('insert');return true};
@@ -1294,6 +1316,7 @@ function lookup(){
  let q=spokenNumbers(norm(angleSpeech)).replace(/\bm\s+j\b/g,"mj");
  if(badQuantityNotation(q))return ask(/\b(?:mj|mechanical joint)\b/.test(q)?'Use whole fitting quantities (1 to 999). Check signed, fractional or conflicting counts.':'Confirm a positive whole quantity (1 to 999); no signed, fractional or conflicting counts.');
  if(fordExactRequest(raw))return;
+ if(ipsCounter(q))return;
  if(/\b(?:ford|corp|ballcorp|saddle|curb|fc101|fc202)\b/.test(q)){
   const hold=fordConnectionHold(q);
   if(hold)return fordSafetyHold(hold)
