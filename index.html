@@ -636,7 +636,7 @@ function ctsCouplingParts70(q){
  const clean=q.replace(/\bpack\s*joint\b/g,'pj').replace(/(\d)\s*["″”]/g,'$1 inch ').replace(/^(?:(?:i need|give me|please|a|an|ford|straight)\s+)+/,'').replace(/\b(?:pj|couplings?|couplers?|with|and|insert|inserts|stiffeners?)\b/g,' ').replace(/\s+/g,' ').trim();
  const both=/\bboth ends\b/.test(q);
  const pieces=clean.replace(/\b(?:on )?both ends\b/g,'').trim().split(/\s+(?:by|to|x|×)\s+/);
- if(pieces.length===1&&both)pieces.push(pieces[0]);
+ if(pieces.length===1&&(both||/^(?:3\/4|1|1-1\/4|1-1\/2|2) inch cts (?:poly|polyethylene|copper)(?: dr9)?$/.test(pieces[0])))pieces.push(pieces[0]);
  if(pieces.length!==2)return false;
  const ends=pieces.map(p=>p.match(/^(3\/4|1|1-1\/4|1-1\/2|2) inch cts (copper|poly|polyethylene)(?: dr(9|11))?$/));
  if(ends.some(e=>!e)||ends[0][1]!==ends[1][1])return false;
