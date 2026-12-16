@@ -13,7 +13,7 @@ for(const url of [false,true]){
  }
  const check=(s,f)=>test((url?'Shortcut ':'Button ')+s,()=>run(s,f))
  check(poly,(o,r,d,w)=>{
-  assert.match(o.textContent,/C44-44-NL/);assert.doesNotMatch(o.textContent,/INSERT-52/);assert.equal(r.hidden,false);assert.match(r.textContent,/reference only.*0.875″.*2 × INSERT-52/s)
+  assert.match(o.textContent,/C44-44-NL/);assert.match(o.textContent,/Choose ONE.*DR9 → 2 × INSERT-52.*DR11 → 2 × INSERT-82-200/s);assert.equal(r.hidden,false);assert.match(r.textContent,/reference only.*inside diameter/)
   d.querySelector('#q').dispatchEvent(new w.Event('input'));assert.ok(r.hidden);assert.equal(r.textContent,'')
  })
  for(const suffix of [' both ends 0.875 ID',' ID .875'])check(poly+suffix,(o,r)=>{assert.match(o.textContent,/2 × INSERT-52/);assert.ok(r.hidden)})
