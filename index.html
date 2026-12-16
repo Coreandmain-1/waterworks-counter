@@ -715,6 +715,14 @@ function counterInserts(q){
  const lines=['1 × '+sku+' • '+s+'″ CTS Pack Joint coupling'];
  if(!ids.length&&both&&s==='1'){
   out.textContent=[...lines,'2 × INSERT-52 • standard branch CTS DR9 poly stiffeners','One per poly end. Confirm DR9 and actual ID before ordering. DR11 requires manual review.'].join('\n');
+  const box=document.getElementById('partsBox'),target=document.getElementById('partsRows');
+  const table=document.createElement('table');
+  const header=table.insertRow();
+  for(const name of ['Part','Qty','Part number / status']){const th=document.createElement('th');th.textContent=name;header.append(th)}
+  for(const row of [['Ford coupling','1',sku],['Insert stiffener','2','INSERT-52 — CTS DR9; confirm pipe ID']]){
+   const tr=table.insertRow();for(const value of row)tr.insertCell().textContent=value
+  }
+  target.replaceChildren(table);box.hidden=false;
   pdf('hdpe70');pdf('brass');return true
  }
  if(ids.length&&!matched)lines.push('Insert on hold • supplied ID does not match the indexed pair. Check each end.');
