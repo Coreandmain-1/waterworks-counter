@@ -151,7 +151,7 @@ const EBAA_MJ_MODELS={dip:{"3":"1103","4":"1104","6":"1106","8":"1108","10":"111
 const STAR_MJ_DOMESTIC={dip:{"4":"SGDP04RDD","6":"SGDP06RDD","8":"SGDP08RDD","10":"SGDP10RDD","12":"SGDP12RDD"},pvc:{"4":"PVC4004G2DD","6":"PVC4006G2DD","8":"PVC4008G2DD","10":"PVC4010G2DD","12":"PVC4012G2DD"}};
 const STAR_MJ_PACKAGED={dip:{"6":"SGDPPK06RDD"},pvc:{"6":"PVCPK4006G2DD"}};
 function restraintAdvice(q,size,ends){
- const requested=/\b(?:restraints?|restrained|restrain|mega\s*lugs?|megalugs?|star\s*grips?|stargrips?)\b/.test(q);
+ const requested=/\b(?:ebaa|restraints?|restrained|restrain|mega\s*lugs?|megalugs?|star\s*grips?|stargrips?)\b/.test(q);
  if(!requested)return null;
  const ebaa=/\b(?:ebaa|mega\s*lug|megalug)\b/.test(q);
  const star=/\b(?:star\s*grip|stargrip|star\s*pipe)\b/.test(q);
@@ -1427,6 +1427,13 @@ function lookup(){
 }
 function mjChecked(q){
  if(/\d\.\d|\d\/\d|(?:qty|quantity|count)\s*-\s*\d|(?:^|\s)-\d/.test(q))return ask("Use whole fitting quantities and one nominal size. Check fractional and negative values.");
+ // A plural fitting plus an explicit size unit can make a leading count unambiguous.
+ // A plausible reducing dimension, singular fitting or explicit reducer still holds.
+ const multiple=q.match(/^((?:give me |i need |need )?)(\d+)\s+[x×]\s+(\d+)[\s‐‑‒–—-]*(inch(?:es)?|in)\b(?=.*\b(?:elbows|bends|tees|caps|plugs|couplings)\b)/);
+ if(multiple&&!Object.hasOwn(mjBolts,multiple[2])&&Number(multiple[2])<Number(multiple[3])){
+  q=multiple[1]+'qty '+multiple[2]+' '+multiple[3]+' '+multiple[4]+q.slice(multiple[0].length);
+ }
+ if(/\b(?:no|not|without|exclude|omit|do not (?:include|use))\s+(?:(?:any|the)\s+)?ebaa\b/.test(q))return ask("Confirm the restraint brand. EBAA was excluded.");
  const neg=/\b(?:no|without|do not include|exclude)\s+(?:any\s+)?(?:restraints?|restraint glands?|megalugs?|restrained joints?)\b/;
  const exclude=neg.test(q);
  if(exclude)q=q.replace(neg," ");
