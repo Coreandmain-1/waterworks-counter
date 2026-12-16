@@ -20,6 +20,8 @@ for(const url of [true,false])for(const [q,coupling,expected] of [
   else assert.doesNotMatch(result,/C44-44-NL/)
   if(expected)assert.match(result,expected)
   else assert.doesNotMatch(result,/stiffener inserts to verify/)
-  assert.doesNotMatch(result,/INSERT-\d/)
+  if(expected&&q.includes('by 1" cts poly'))assert.match(result,/Choose ONE.*DR9 → 2 × INSERT-52.*DR11 → 2 × INSERT-82-200/s)
+  else assert.doesNotMatch(result,/INSERT-\d/)
  }finally{w.close()}
 })
+
