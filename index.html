@@ -1460,6 +1460,18 @@ function lookup(){
  if(/\b(?:saddle|curb|corp|ballcorp)\b/.test(q)&&/\b(?:poly|hdpe|polyethylene|pvc service|ips)\b/.test(q)){
   const veto=fordConnectionHold(q);if(veto)return fordSafetyHold(veto)
  }
+ // Normalize inch marks for simple CTS poly coupling requests before the strict parser.
+ if(/\bcoupl(?:ing|er)\b/.test(q)&&/\bpoly(?:ethylene)?\b/.test(q)&&/\bcts\b/.test(q)){
+  const typo=/\bgts(?=\s+poly(?:ethylene)?\b)/.test(q);
+  const fixed=q.replace(/[″”"]/g,' inch ').replace(/\s+/g,' ').trim();
+  if(typo){
+   const corrected=fixed.replace(/\bgts(?=\s+poly(?:ethylene)?\b)/g,'cts');
+   if(!/\b(?:ips|pep|copper|pvc|iron|mj|saddle|corp|curb|fernco)\b/.test(corrected)){
+    ask('GTS heard • did you mean CTS poly? Confirm before selecting the coupling and stiffeners.',[['Yes, use CTS poly',corrected]]);return
+   }
+  }
+  q=fixed;
+ }
  if(connections70(q))return;
  if(ipsCounter(q))return;
  if(/\b(?:ford|corp|ballcorp|saddle|curb|fc101|fc202)\b/.test(q)){
